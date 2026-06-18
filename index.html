@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#EDEBE0;font-family:'Hanken Grotesk',system-ui,sans-serif;color:#15241C;-webkit-font-smoothing:antialiased;}
+  ::-webkit-scrollbar{width:11px;height:11px;}
+  ::-webkit-scrollbar-thumb{background:#CFCDBE;border-radius:8px;border:3px solid #EDEBE0;}
+  input,textarea,button,select{font-family:inherit;}
+  textarea{resize:none;}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#F4F2E9;">
+
+  <!-- PRODUCT TOP NAV -->
+  <div style="position:sticky;top:0;z-index:40;background:#11281D;color:#F4F2E9;border-bottom:1px solid #0c1f16;">
+    <div style="max-width:1320px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:28px;">
+      <div style="display:flex;align-items:center;gap:11px;">
+        <div style="width:34px;height:34px;border-radius:9px;background:#CDEB6B;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;color:#11281D;font-size:15px;letter-spacing:-0.5px;">GS</div>
+        <div style="line-height:1.05;">
+          <div style="font-family:'Space Grotesk';font-weight:600;font-size:15px;letter-spacing:-0.2px;">Global Sustainability Challenge</div>
+          <div style="font-size:11px;color:#8FB89C;font-weight:500;letter-spacing:0.3px;">MENTOR NETWORK</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:22px;margin-left:14px;font-size:13.5px;font-weight:500;color:#B7CcBE;">
+        <span style="color:#F4F2E9;border-bottom:2px solid #CDEB6B;padding-bottom:21px;">Mentors</span>
+        <span>Program Guide</span>
+        <span>Resources</span>
+        <span>Get involved</span>
+      </div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:14px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:9px;font-weight:700;letter-spacing:0.9px;color:#C9B6F2;background:rgba(124,92,191,0.25);border:1px solid rgba(124,92,191,0.55);border-radius:6px;padding:3px 6px;font-family:'Space Grotesk';" title="Demo control — switch who is viewing">DEMO</span>
+          <div style="display:flex;align-items:center;background:#2a2440;border:1px solid #6B4FA8;border-radius:999px;padding:3px;gap:2px;">
+            <button onClick="{{ signInGuest }}" style="{{ guestPillStyle }}">Guest</button>
+            <button onClick="{{ signInMentee }}" style="{{ menteePillStyle }}">Team Solaris</button>
+          </div>
+        </div>
+        <button style="background:#CDEB6B;color:#11281D;border:none;border-radius:999px;padding:9px 17px;font-size:13px;font-weight:700;cursor:pointer;">Log in</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROTOTYPE VIEW SWITCHER -->
+  <div style="background:#2a2140;border-bottom:1px solid #1a1530;">
+    <div style="max-width:1320px;margin:0 auto;padding:9px 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <span style="font-size:10.5px;font-weight:700;letter-spacing:1.2px;color:#C9B6F2;font-family:'Space Grotesk';">◆ DEMO · VIEW SWITCHER</span>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <sc-for list="{{ navViews }}" as="v" hint-placeholder-count="4">
+          <button onClick="{{ v.go }}" style="{{ v.style }}">{{ v.label }}</button>
+        </sc-for>
+      </div>
+      <span style="font-size:11.5px;color:#9A8FC0;font-style:italic;">For this walkthrough only — students see one screen at a time, not these tabs.</span>
+      <span style="margin-left:auto;font-size:12px;color:#B3A6D0;">{{ identityNote }}</span>
+    </div>
+  </div>
+
+  <div style="max-width:1320px;margin:0 auto;padding:0 28px;">
+
+    <!-- ============ ONE-TIME MATCH-SETUP GATE ============ -->
+    <sc-if value="{{ isGate }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:64px 0;display:flex;justify-content:center;">
+      <div style="max-width:560px;text-align:center;background:#FFFFFF;border:1px solid #E6E4D6;border-radius:20px;padding:44px 38px;box-shadow:0 1px 2px rgba(20,40,30,0.03);">
+        <div style="display:inline-flex;align-items:center;gap:7px;background:#F4E9D4;color:#9A5B12;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;font-family:'Space Grotesk';letter-spacing:0.5px;margin-bottom:18px;">ONE-TIME SETUP · REQUIRED</div>
+        <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:25px;letter-spacing:-0.6px;margin:0 0 12px;">Set up your mentor match first</h2>
+        <p style="margin:0 0 24px;font-size:14.5px;line-height:1.6;color:#5E6E64;">Before browsing and contacting mentors, every team completes a quick match setup. We use it to recommend the right people and to keep mentor demand balanced across the cohort. You'll only do this once — afterwards you can reach out to mentors directly.</p>
+        <button onClick="{{ goOnboarding }}" style="background:#1C6B4A;color:#fff;border:none;border-radius:999px;padding:13px 28px;font-size:14.5px;font-weight:700;cursor:pointer;">Start match setup</button>
+        <div style="margin-top:14px;font-size:12px;color:#A9B3AA;">Takes about 2 minutes · required for all participating teams</div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ DIRECTORY (BROWSE) ============ -->
+    <sc-if value="{{ isDirectory }}" hint-placeholder-val="{{ true }}">
+    <div style="padding:34px 0 60px;">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:24px;">
+        <div style="max-width:560px;">
+          <div style="font-size:12px;font-weight:700;letter-spacing:1.3px;color:#1C6B4A;font-family:'Space Grotesk';margin-bottom:9px;">MENTOR DIRECTORY</div>
+          <h1 style="font-family:'Space Grotesk';font-weight:700;font-size:40px;line-height:1.04;letter-spacing:-1.2px;margin:0 0 10px;">Meet our mentors</h1>
+          <p style="margin:0;font-size:15.5px;line-height:1.5;color:#5E6E64;">World-class experts guiding the next generation of sustainability leaders. Browse freely — sign in to see who fits your team best and request an intro.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:13px;color:#8A968D;">Sort</span>
+          <div style="display:flex;background:#FFFFFF;border:1px solid #E1DFD0;border-radius:999px;padding:3px;gap:2px;">
+            <sc-for list="{{ sortOptions }}" as="s" hint-placeholder-count="3">
+              <button onClick="{{ s.go }}" style="{{ s.style }}">{{ s.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:262px 1fr;gap:28px;align-items:start;">
+
+        <!-- FILTERS SIDEBAR -->
+        <div style="position:sticky;top:128px;background:#FFFFFF;border:1px solid #E6E4D6;border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(20,40,30,0.03);">
+          <div style="position:relative;margin-bottom:18px;">
+            <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#9AA69D;font-size:14px;">⌕</span>
+            <input value="{{ search }}" onChange="{{ onSearch }}" placeholder="Search name, skill, institute…" style="width:100%;padding:11px 12px 11px 32px;border:1px solid #E1DFD0;border-radius:11px;font-size:13.5px;color:#15241C;background:#FBFAF4;outline:none;" />
+          </div>
+          <sc-for list="{{ facetGroups }}" as="g" hint-placeholder-count="5">
+            <div style="border-top:1px solid #EFEDE2;padding:14px 0 4px;">
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.9px;color:#8A968D;font-family:'Space Grotesk';margin-bottom:10px;">{{ g.title }}</div>
+              <sc-for list="{{ g.options }}" as="o" hint-placeholder-count="3">
+                <label onClick="{{ o.toggle }}" style="{{ o.rowStyle }}">
+                  <span style="{{ o.boxStyle }}">{{ o.check }}</span>
+                  <span style="flex:1;">{{ o.label }}</span>
+                  <span style="font-size:11.5px;color:#A9B3AA;font-variant-numeric:tabular-nums;">{{ o.count }}</span>
+                </label>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- RESULTS -->
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;min-height:30px;">
+            <span style="font-size:13.5px;color:#5E6E64;font-weight:600;">{{ resultCount }}</span>
+            <sc-for list="{{ activeChips }}" as="c" hint-placeholder-count="0">
+              <button onClick="{{ c.remove }}" style="display:inline-flex;align-items:center;gap:6px;background:#E9F1EB;color:#1C6B4A;border:1px solid #D2E6D8;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600;cursor:pointer;">{{ c.label }}<span style="font-size:13px;opacity:0.65;">×</span></button>
+            </sc-for>
+            <sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ clearAll }}" style="background:none;border:none;color:#8A968D;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px;">Clear all</button>
+            </sc-if>
+          </div>
+
+          <div style="{{ gridStyle }}">
+            <sc-for list="{{ directoryMentors }}" as="m" hint-placeholder-count="6">
+              <div onClick="{{ m.onOpen }}" style="background:#FFFFFF;border:1px solid #E6E4D6;border-radius:16px;padding:18px;cursor:pointer;box-shadow:0 1px 2px rgba(20,40,30,0.03);transition:box-shadow .15s,transform .15s,border-color .15s;" style-hover="box-shadow:0 10px 26px rgba(20,40,30,0.09);transform:translateY(-2px);border-color:#D7D5C6;">
+                <div style="display:flex;gap:13px;align-items:flex-start;">
+                  <div style="position:relative;width:54px;height:54px;border-radius:13px;background:#1C6B4A;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#CDEB6B;font-weight:700;font-family:'Space Grotesk';font-size:17px;">{{ m.initials }}<div style="position:absolute;inset:0;background-image:{{ m.photoBg }};background-size:cover;background-position:center;"></div></div>
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-family:'Space Grotesk';font-weight:600;font-size:16px;letter-spacing:-0.3px;line-height:1.15;">{{ m.name }}</div>
+                    <div style="font-size:12.5px;color:#5E6E64;line-height:1.35;margin-top:2px;">{{ m.title }}</div>
+                    <div style="font-size:12.5px;color:#8A968D;line-height:1.35;">{{ m.institute }}</div>
+                  </div>
+                  <span style="{{ m.statusPill }}"><span style="{{ m.statusDot }}"></span>{{ m.statusLabel }}</span>
+                </div>
+                <div style="display:flex;gap:7px;margin-top:13px;flex-wrap:wrap;">
+                  <span style="{{ m.trackPill }}">{{ m.trackLabel }}</span>
+                  <sc-for list="{{ m.topSkills }}" as="sk" hint-placeholder-count="2">
+                    <span style="background:#F2F0E6;color:#5E6E64;border-radius:999px;padding:4px 9px;font-size:11.5px;font-weight:600;">{{ sk }}</span>
+                  </sc-for>
+                </div>
+                <p style="margin:12px 0 0;font-size:13px;line-height:1.5;color:#62716A;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">{{ m.bioSnippet }}</p>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:13px;border-top:1px solid #F0EEE3;">
+                  <span style="font-size:12px;color:#8A968D;">{{ m.locationLine }}</span>
+                  <span style="font-size:13px;font-weight:700;color:#1C6B4A;font-family:'Space Grotesk';">View profile →</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center;padding:60px 20px;color:#8A968D;">
+              <div style="font-size:15px;font-weight:600;color:#5E6E64;margin-bottom:6px;">No mentors match these filters</div>
+              <div style="font-size:13.5px;">Try removing a filter or broadening your search.</div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ RECOMMENDED / MATCHED ============ -->
+    <sc-if value="{{ isRecommended }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:34px 0 60px;">
+      <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <!-- context banner -->
+        <div style="background:linear-gradient(105deg,#11281D,#1d4631);border-radius:18px;padding:24px 26px;color:#F4F2E9;margin-bottom:24px;display:flex;align-items:center;gap:26px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:280px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:1.3px;color:#CDEB6B;font-family:'Space Grotesk';margin-bottom:8px;">RECOMMENDED FOR YOU</div>
+            <h1 style="font-family:'Space Grotesk';font-weight:700;font-size:30px;letter-spacing:-0.8px;margin:0 0 8px;line-height:1.1;">Mentors matched to Team Solaris</h1>
+            <p style="margin:0;font-size:14px;line-height:1.5;color:#B7CcBE;">Ranked by our matching model — semantic fit blended with skills overlap, theme, timezone, language and current availability.</p>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;max-width:340px;">
+            <span style="background:#1c3b2c;border:1px solid #2c5340;border-radius:10px;padding:8px 12px;font-size:12px;color:#DDEEE2;"><span style="color:#8FB89C;">Project</span> · Solar microgrids, rural India</span>
+            <span style="background:#1c3b2c;border:1px solid #2c5340;border-radius:10px;padding:8px 12px;font-size:12px;color:#DDEEE2;"><span style="color:#8FB89C;">Theme</span> · Sustainable Energy</span>
+            <span style="background:#1c3b2c;border:1px solid #2c5340;border-radius:10px;padding:8px 12px;font-size:12px;color:#DDEEE2;"><span style="color:#8FB89C;">Need</span> · Prototyping · Go-to-market · Fundraising</span>
+          </div>
+        </div>
+
+        <sc-if value="{{ isAssigned }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#E4F0E8;border:1px solid #C9E2D2;border-radius:14px;padding:15px 18px;margin-bottom:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <span style="width:30px;height:30px;border-radius:9px;background:#1C6B4A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none;">✓</span>
+            <div style="flex:1;min-width:230px;">
+              <div style="font-weight:700;font-size:14px;color:#15241C;">You're matched with {{ assignedName }}</div>
+              <div style="font-size:12.5px;color:#4f6157;margin-top:2px;">Teams hold one active mentor at a time. To connect with someone else, ask the GSC team to release this match.</div>
+            </div>
+            <button onClick="{{ onRemoveAssigned }}" style="background:#FFFFFF;border:1px solid #C9E2D2;color:#1C6B4A;border-radius:10px;padding:9px 15px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Request GSC team to remove</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ showAppsBar }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#FFFFFF;border:1px solid #E6E4D6;border-radius:14px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:200px;">
+              <div style="font-weight:700;font-size:13.5px;color:#15241C;">{{ appCount }} of {{ maxPending }} active requests</div>
+              <div style="font-size:12px;color:#8A968D;margin-top:2px;">Teams can hold up to {{ maxPending }} pending requests and one active mentor at a time.</div>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <sc-for list="{{ pendingChips }}" as="pc" hint-placeholder-count="0">
+                <span style="display:inline-flex;align-items:center;gap:8px;background:#F4E9D4;color:#9A5B12;border-radius:999px;padding:5px 9px 5px 12px;font-size:12px;font-weight:700;">{{ pc.name }}<button onClick="{{ pc.onWithdraw }}" style="background:none;border:none;color:#9A5B12;font-size:11.5px;font-weight:700;cursor:pointer;text-decoration:underline;padding:0;">withdraw</button></span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <div style="background:rgba(124,92,191,0.07);border:1px dashed #C9BEE6;border-radius:12px;padding:10px 14px;margin-bottom:18px;display:flex;align-items:center;gap:11px;flex-wrap:wrap;">
+          <span style="font-size:10.5px;font-weight:700;letter-spacing:0.6px;color:#7C5CBF;font-family:'Space Grotesk';white-space:nowrap;">◆ DEMO · APPLICATION STATE</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <sc-for list="{{ scenarioBtns }}" as="sb" hint-placeholder-count="4">
+              <button onClick="{{ sb.onPick }}" style="{{ sb.style }}">{{ sb.label }}</button>
+            </sc-for>
+          </div>
+          <span style="font-size:11px;color:#9A8FC0;font-style:italic;">Preview the request-limit and assigned-mentor guardrails.</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+          <span style="font-size:13.5px;color:#5E6E64;font-weight:600;">{{ recCount }}</span>
+          <span style="font-size:13px;color:#A9B3AA;">·</span>
+          <span style="font-size:13px;color:#8A968D;">Matching is a ranking signal, not a hard filter — you can still browse the full directory.</span>
+          <button onClick="{{ goDirectory }}" style="margin-left:auto;background:none;border:1px solid #E1DFD0;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;color:#5E6E64;cursor:pointer;">Browse all mentors</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <sc-for list="{{ recommended }}" as="m" hint-placeholder-count="5">
+            <div style="background:#FFFFFF;border:1px solid #E6E4D6;border-radius:16px;padding:20px 22px;box-shadow:0 1px 2px rgba(20,40,30,0.03);display:flex;gap:20px;align-items:flex-start;">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:8px;flex:none;width:64px;">
+                <div style="position:relative;width:60px;height:60px;border-radius:14px;background:#1C6B4A;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#CDEB6B;font-weight:700;font-family:'Space Grotesk';font-size:18px;">{{ m.initials }}<div style="position:absolute;inset:0;background-image:{{ m.photoBg }};background-size:cover;background-position:center;"></div></div>
+                <span style="{{ m.rankStyle }}">#{{ m.rank }}</span>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <span style="font-family:'Space Grotesk';font-weight:600;font-size:18px;letter-spacing:-0.3px;">{{ m.name }}</span>
+                  <span style="{{ m.tierPill }}"><span style="{{ m.tierDot }}"></span>{{ m.tierLabel }}</span>
+                  <sc-if value="{{ showMatchScores }}" hint-placeholder-val="{{ true }}">
+                    <span style="font-size:12.5px;color:#8A968D;font-weight:600;white-space:nowrap;">{{ m.scoreLabel }}</span>
+                  </sc-if>
+                </div>
+                <div style="font-size:13px;color:#5E6E64;margin-top:3px;">{{ m.roleLine }}</div>
+                <div style="display:flex;gap:8px;margin-top:13px;flex-wrap:wrap;">
+                  <sc-for list="{{ m.reasons }}" as="r" hint-placeholder-count="3">
+                    <span style="{{ r.style }}"><span style="{{ r.dot }}"></span>{{ r.text }}</span>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none;width:170px;">
+                <span style="{{ m.statusPill }}"><span style="{{ m.statusDot }}"></span>{{ m.statusLabel }}</span>
+                <span style="font-size:11.5px;color:#A9B3AA;white-space:nowrap;">{{ m.capacityText }}</span>
+                <button onClick="{{ m.onRequest }}" style="{{ m.reqBtnStyle }}">{{ m.reqBtnLabel }}</button>
+                <button onClick="{{ m.onOpen }}" style="background:none;border:none;color:#8A968D;font-size:12.5px;font-weight:600;cursor:pointer;">View profile</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+      <sc-if value="{{ guest }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:520px;margin:80px auto;text-align:center;background:#FFFFFF;border:1px solid #E6E4D6;border-radius:18px;padding:42px 34px;">
+          <div style="width:54px;height:54px;border-radius:14px;background:#E9F1EB;color:#1C6B4A;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 18px;">★</div>
+          <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:24px;letter-spacing:-0.5px;margin:0 0 10px;">See your best-matched mentors</h2>
+          <p style="margin:0 0 22px;font-size:14.5px;line-height:1.55;color:#5E6E64;">Recommendations are tailored to your team's project, theme and the help you need. Sign in or run a match to unlock your ranked matches.</p>
+          <div style="display:flex;gap:10px;justify-content:center;">
+            <button onClick="{{ goOnboarding }}" style="background:#1C6B4A;color:#fff;border:none;border-radius:999px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer;">Find mentors</button>
+            <button onClick="{{ signInMentee }}" style="background:#F2F0E6;color:#15241C;border:none;border-radius:999px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer;">Sign in as Team Solaris</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- ============ MENTOR PROFILE ============ -->
+    <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:26px 0 60px;">
+      <button onClick="{{ goBack }}" style="background:none;border:none;color:#5E6E64;font-size:13.5px;font-weight:600;cursor:pointer;padding:0;margin-bottom:18px;">← Back</button>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:start;">
+        <div>
+          <div style="background:#FFFFFF;border:1px solid #E6E4D6;border-radius:18px;padding:26px;box-shadow:0 1px 2px rgba(20,40,30,0.03);">
+            <div style="display:flex;gap:20px;align-items:flex-start;">
+              <div style="position:relative;width:92px;height:92px;border-radius:18px;background:#1C6B4A;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;color:#CDEB6B;font-weight:700;font-family:'Space Grotesk';font-size:28px;">{{ profile.initials }}<div style="position:absolute;inset:0;background-image:{{ profile.photoBg }};background-size:cover;background-position:center;"></div></div>
+              <div style="flex:1;">
+                <h1 style="font-family:'Space Grotesk';font-weight:700;font-size:27px;letter-spacing:-0.6px;margin:0 0 5px;">{{ profile.name }}</h1>
+                <div style="font-size:15px;color:#3c4a42;line-height:1.4;">{{ profile.title }}</div>
+                <div style="font-size:14px;color:#5E6E64;">{{ profile.institute }}</div>
+                <div style="display:flex;gap:8px;margin-top:13px;flex-wrap:wrap;">
+                  <span style="{{ profile.trackPill }}">{{ profile.trackLabel }}</span>
+                  <span style="background:#F2F0E6;color:#5E6E64;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;">{{ profile.locationLine }}</span>
+                  <span style="background:#F2F0E6;color:#5E6E64;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;">{{ profile.languagesLine }}</span>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:24px;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#8A968D;font-family:'Space Grotesk';margin-bottom:9px;">ABOUT</div>
+              <p style="margin:0;font-size:14.5px;line-height:1.62;color:#3c4a42;">{{ profile.bioFull }}</p>
+            </div>
+            <div style="margin-top:24px;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#8A968D;font-family:'Space Grotesk';margin-bottom:11px;">EXPERTISE AREAS</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <sc-for list="{{ profile.expertise }}" as="e" hint-placeholder-count="3">
+                  <span style="background:#EEF4EF;color:#1C6B4A;border:1px solid #DCE8DF;border-radius:9px;padding:6px 12px;font-size:13px;font-weight:600;">{{ e }}</span>
+                </sc-for>
+              </div>
+            </div>
+            <div style="margin-top:22px;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#8A968D;font-family:'Space Grotesk';margin-bottom:11px;">CAN HELP WITH</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <sc-for list="{{ profile.skills }}" as="s" hint-placeholder-count="3">
+                  <span style="background:#F2F0E6;color:#3c4a42;border-radius:9px;padding:6px 12px;font-size:13px;font-weight:600;">{{ s }}</span>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT RAIL -->
+        <div style="position:sticky;top:128px;display:flex;flex-direction:column;gap:16px;">
+          <div style="background:#FFFFFF;border:1px solid #E6E4D6;border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(20,40,30,0.03);">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+              <span style="font-size:12px;font-weight:700;letter-spacing:1px;color:#8A968D;font-family:'Space Grotesk';">AVAILABILITY</span>
+              <span style="{{ profile.statusPill }}"><span style="{{ profile.statusDot }}"></span>{{ profile.statusLabel }}</span>
+            </div>
+            <div style="font-size:13px;color:#5E6E64;margin-bottom:7px;display:flex;justify-content:space-between;"><span>Active connections</span><span style="font-weight:700;color:#15241C;">{{ profile.capacityText }}</span></div>
+            <div style="height:7px;border-radius:99px;background:#EDEBE0;overflow:hidden;">
+              <div style="{{ profile.capacityBarStyle }}"></div>
+            </div>
+            <div style="font-size:11.5px;color:#A9B3AA;margin-top:8px;">{{ profile.officeHours }}</div>
+            <button onClick="{{ profile.onPrimary }}" style="{{ profile.primaryStyle }}">{{ profile.primaryLabel }}</button>
+            <div style="font-size:11.5px;color:#A9B3AA;text-align:center;margin-top:9px;line-height:1.4;">{{ profile.actionNote }}</div>
+          </div>
+          <div style="background:#FBFAF4;border:1px solid #EFEDE2;border-radius:16px;padding:16px 18px;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.6px;color:#8A968D;font-family:'Space Grotesk';margin-bottom:8px;">CONTACT</div>
+            <div style="display:flex;align-items:center;gap:9px;color:#8A968D;font-size:13px;">
+              <span style="font-size:14px;">🔒</span>
+              <span>Email & direct channel unlock only after a connection is accepted.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ MENTEE ONBOARDING ============ -->
+    <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:34px 0 70px;display:flex;justify-content:center;">
+      <div style="width:100%;max-width:880px;background:#FFFFFF;border:1px solid #E6E4D6;border-radius:20px;box-shadow:0 1px 2px rgba(20,40,30,0.03);overflow:hidden;display:grid;grid-template-columns:230px 1fr;">
+        <!-- step rail -->
+        <div style="background:#11281D;color:#F4F2E9;padding:28px 22px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:1.3px;color:#CDEB6B;font-family:'Space Grotesk';margin-bottom:6px;">GET MATCHED</div>
+          <div style="font-family:'Space Grotesk';font-weight:600;font-size:18px;line-height:1.2;margin-bottom:26px;">Tell us what you need</div>
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <sc-for list="{{ onbSteps }}" as="st" hint-placeholder-count="4">
+              <div style="{{ st.rowStyle }}">
+                <span style="{{ st.numStyle }}">{{ st.num }}</span>
+                <span>{{ st.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <!-- step body -->
+        <div style="padding:32px 34px;display:flex;flex-direction:column;min-height:440px;">
+          <div style="flex:1;">
+            <!-- Step 1 -->
+            <sc-if value="{{ onbS1 }}" hint-placeholder-val="{{ true }}">
+              <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:23px;letter-spacing:-0.5px;margin:0 0 6px;">About your team</h2>
+              <p style="margin:0 0 24px;font-size:14px;color:#5E6E64;">Mentorship is matched to your whole team — we attach this context to every intro request.</p>
+              <div style="border:1.5px solid #1C6B4A;background:#E9F1EB;border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px;">
+                <div style="font-size:22px;">👥</div>
+                <div><div style="font-family:'Space Grotesk';font-weight:600;font-size:15px;">Your team</div><div style="font-size:12.5px;color:#5E6E64;margin-top:2px;">Shared project, theme and context — every member can see the connection.</div></div>
+              </div>
+              <div style="margin-top:20px;">
+                <label style="font-size:12.5px;font-weight:700;color:#5E6E64;display:block;margin-bottom:7px;">Team name</label>
+                <input value="{{ onb.title }}" onChange="{{ onbSetTitle }}" placeholder="e.g. Team Solaris" style="width:100%;padding:11px 13px;border:1px solid #E1DFD0;border-radius:11px;font-size:14px;background:#FBFAF4;outline:none;" />
+              </div>
+            </sc-if>
+            <!-- Step 2 -->
+            <sc-if value="{{ onbS2 }}" hint-placeholder-val="{{ false }}">
+              <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:23px;letter-spacing:-0.5px;margin:0 0 6px;">Your project</h2>
+              <p style="margin:0 0 24px;font-size:14px;color:#5E6E64;">Which track are you competing in, and what are you building?</p>
+              <label style="font-size:12.5px;font-weight:700;color:#5E6E64;display:block;margin-bottom:9px;">Theme</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+                <button onClick="{{ onbThemeSE }}" style="{{ onbThemeSEStyle }}">⚡ Sustainable Energy</button>
+                <button onClick="{{ onbThemeAR }}" style="{{ onbThemeARStyle }}">🌱 Adaptation & Resilience</button>
+              </div>
+              <label style="font-size:12.5px;font-weight:700;color:#5E6E64;display:block;margin-bottom:7px;">One-line summary</label>
+              <textarea onChange="{{ onbSetOneLiner }}" value="{{ onb.oneLiner }}" rows="3" placeholder="What problem are you solving and how?" style="width:100%;padding:11px 13px;border:1px solid #E1DFD0;border-radius:11px;font-size:14px;background:#FBFAF4;outline:none;line-height:1.5;"></textarea>
+            </sc-if>
+            <!-- Step 3 -->
+            <sc-if value="{{ onbS3 }}" hint-placeholder-val="{{ false }}">
+              <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:23px;letter-spacing:-0.5px;margin:0 0 6px;">What do you need help with?</h2>
+              <p style="margin:0 0 22px;font-size:14px;color:#5E6E64;">Pick the skills that matter most — these drive your match ranking.</p>
+              <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px;">
+                <sc-for list="{{ onbNeedOptions }}" as="n" hint-placeholder-count="6">
+                  <button onClick="{{ n.toggle }}" style="{{ n.style }}">{{ n.label }}</button>
+                </sc-for>
+              </div>
+              <label style="font-size:12.5px;font-weight:700;color:#5E6E64;display:block;margin-bottom:7px;">Anything else? (free text)</label>
+              <textarea onChange="{{ onbSetFree }}" value="{{ onb.freeText }}" rows="3" placeholder="e.g. We have a working prototype and need to move from pilot to a fundable go-to-market in rural India." style="width:100%;padding:11px 13px;border:1px solid #E1DFD0;border-radius:11px;font-size:14px;background:#FBFAF4;outline:none;line-height:1.5;"></textarea>
+            </sc-if>
+            <!-- Step 4 -->
+            <sc-if value="{{ onbS4 }}" hint-placeholder-val="{{ false }}">
+              <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:23px;letter-spacing:-0.5px;margin:0 0 6px;">Preferences</h2>
+              <p style="margin:0 0 22px;font-size:14px;color:#5E6E64;">Soft signals — they nudge ranking but never hard-filter your matches.</p>
+              <label style="font-size:12.5px;font-weight:700;color:#5E6E64;display:block;margin-bottom:9px;">Region / timezone</label>
+              <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px;">
+                <sc-for list="{{ onbRegionOptions }}" as="r" hint-placeholder-count="3">
+                  <button onClick="{{ r.toggle }}" style="{{ r.style }}">{{ r.label }}</button>
+                </sc-for>
+              </div>
+              <label style="font-size:12.5px;font-weight:700;color:#5E6E64;display:block;margin-bottom:9px;">Languages</label>
+              <div style="display:flex;gap:9px;flex-wrap:wrap;">
+                <sc-for list="{{ onbLangOptions }}" as="l" hint-placeholder-count="3">
+                  <button onClick="{{ l.toggle }}" style="{{ l.style }}">{{ l.label }}</button>
+                </sc-for>
+              </div>
+              <div style="margin-top:24px;background:#EEF4EF;border:1px solid #DCE8DF;border-radius:13px;padding:15px 17px;display:flex;gap:11px;align-items:flex-start;">
+                <span style="font-size:16px;">✓</span>
+                <span style="font-size:13px;line-height:1.5;color:#2f6b4c;">Ready. We'll rank the mentor pool against your profile and show your top matches with a short "why" for each.</span>
+              </div>
+            </sc-if>
+          </div>
+          <!-- footer -->
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:26px;padding-top:20px;border-top:1px solid #EFEDE2;">
+            <button onClick="{{ onbBack }}" style="{{ onbBackStyle }}">← Back</button>
+            <span style="font-size:12.5px;color:#A9B3AA;">{{ onbStepLabel }}</span>
+            <button onClick="{{ onbNext }}" style="background:#1C6B4A;color:#fff;border:none;border-radius:999px;padding:11px 24px;font-size:14px;font-weight:700;cursor:pointer;">{{ onbNextLabel }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+  </div>
+
+  <!-- ============ CONNECTION / INTRO MODAL ============ -->
+  <sc-if value="{{ connOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:80;background:rgba(17,40,29,0.5);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:48px 20px;overflow:auto;">
+    <div style="width:100%;max-width:560px;background:#F4F2E9;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.3);">
+      <!-- header -->
+      <div style="background:#FFFFFF;padding:20px 24px;border-bottom:1px solid #EFEDE2;display:flex;align-items:center;gap:14px;">
+        <div style="position:relative;width:46px;height:46px;border-radius:12px;background:#1C6B4A;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;color:#CDEB6B;font-weight:700;font-family:'Space Grotesk';font-size:15px;">{{ connMentor.initials }}<div style="position:absolute;inset:0;background-image:{{ connMentor.photoBg }};background-size:cover;background-position:center;"></div></div>
+        <div style="flex:1;">
+          <div style="font-family:'Space Grotesk';font-weight:600;font-size:16px;">{{ connTitle }}</div>
+          <div style="font-size:12.5px;color:#5E6E64;">{{ connMentor.name }} · {{ connMentor.institute }}</div>
+        </div>
+        <button onClick="{{ connClose }}" style="background:#F2F0E6;border:none;width:32px;height:32px;border-radius:9px;font-size:16px;color:#5E6E64;cursor:pointer;">×</button>
+      </div>
+
+      <!-- lifecycle stepper -->
+      <sc-if value="{{ connShowStepper }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:0;padding:16px 24px;background:#FBFAF4;border-bottom:1px solid #EFEDE2;">
+        <sc-for list="{{ connSteps }}" as="cs" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;flex:1;">
+            <span style="{{ cs.dotStyle }}">{{ cs.icon }}</span>
+            <span style="{{ cs.labelStyle }}">{{ cs.label }}</span>
+            <sc-if value="{{ cs.showLine }}" hint-placeholder-val="{{ true }}"><span style="{{ cs.lineStyle }}"></span></sc-if>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+
+      <div style="padding:22px 24px;">
+        <!-- COMPOSE -->
+        <sc-if value="{{ connCompose }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#FFFFFF;border:1px solid #E6E4D6;border-radius:13px;padding:15px 16px;margin-bottom:16px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.8px;color:#8A968D;font-family:'Space Grotesk';margin-bottom:10px;">AUTO-ATTACHED CONTEXT</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span style="background:#EEF4EF;color:#1C6B4A;border:1px solid #DCE8DF;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;">Team Solaris</span>
+              <span style="background:#F4E9D4;color:#9A5B12;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;">Sustainable Energy</span>
+              <span style="background:#F2F0E6;color:#5E6E64;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;">Solar microgrids · rural India</span>
+              <span style="background:#F2F0E6;color:#5E6E64;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;">Needs: Prototyping · Go-to-market · Fundraising</span>
+            </div>
+          </div>
+          <label style="font-size:12.5px;font-weight:700;color:#5E6E64;display:block;margin-bottom:8px;">Your message</label>
+          <textarea onChange="{{ connSetMsg }}" value="{{ connMsg }}" rows="4" style="width:100%;padding:12px 13px;border:1px solid #E1DFD0;border-radius:12px;font-size:14px;background:#FFFFFF;outline:none;line-height:1.55;"></textarea>
+          <div style="display:flex;align-items:center;gap:9px;margin-top:13px;color:#8A968D;font-size:12px;">
+            <span>🔒</span><span>Your email stays hidden until {{ connMentor.firstName }} accepts. One pending request per mentor.</span>
+          </div>
+          <button onClick="{{ connSend }}" style="width:100%;margin-top:16px;background:#1C6B4A;color:#fff;border:none;border-radius:12px;padding:13px;font-size:14.5px;font-weight:700;cursor:pointer;">Send intro request</button>
+        </sc-if>
+
+        <!-- REQUESTED -->
+        <sc-if value="{{ connRequested }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:8px 0 4px;">
+            <div style="width:52px;height:52px;border-radius:14px;background:#F4E9D4;color:#9A5B12;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px;">⏳</div>
+            <h3 style="font-family:'Space Grotesk';font-weight:700;font-size:20px;margin:0 0 8px;">Request sent to {{ connMentor.firstName }}</h3>
+            <p style="margin:0 auto 18px;max-width:380px;font-size:14px;line-height:1.55;color:#5E6E64;">They'll be notified with your team's context. You'll hear back here and by notification. Pending requests expire in 14 days so capacity isn't held.</p>
+            <div style="background:#FBFAF4;border:1px solid #EFEDE2;border-radius:12px;padding:13px 16px;font-size:12.5px;color:#8A968D;display:flex;justify-content:space-between;max-width:380px;margin:0 auto 20px;">
+              <span>Status</span><span style="color:#9A5B12;font-weight:700;">Pending · expires in 14 days</span>
+            </div>
+            <div style="margin:0 -24px -22px;padding:16px 24px 18px;background:rgba(124,92,191,0.07);border-top:1px dashed #C9BEE6;">
+              <div style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#7C5CBF;font-family:'Space Grotesk';margin-bottom:3px;">◆ DEMO CONTROL</div>
+              <div style="font-size:11.5px;color:#8A82A0;margin-bottom:12px;line-height:1.45;">Fake the mentor's reply to preview both outcomes — students never see this; the real mentor responds from their own dashboard.</div>
+              <div style="display:flex;gap:10px;justify-content:center;">
+                <button onClick="{{ connAccept }}" style="background:#7C5CBF;color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;">Mentor accepts</button>
+                <button onClick="{{ connDecline }}" style="background:#FFFFFF;color:#7C5CBF;border:1.5px solid #C9BEE6;border-radius:10px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;">Mentor declines</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ACCEPTED -->
+        <sc-if value="{{ connAccepted }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:8px 0 4px;">
+            <div style="width:52px;height:52px;border-radius:14px;background:#E4F0E8;color:#1C6B4A;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px;">✓</div>
+            <h3 style="font-family:'Space Grotesk';font-weight:700;font-size:20px;margin:0 0 8px;">You're connected with {{ connMentor.firstName }}</h3>
+            <p style="margin:0 auto 18px;max-width:400px;font-size:14px;line-height:1.55;color:#5E6E64;">Connection accepted — contact is now unlocked for both sides, and a slot has been reserved on {{ connMentor.firstName }}'s capacity.</p>
+            <div style="background:#FFFFFF;border:1px solid #E6E4D6;border-radius:13px;padding:16px;max-width:400px;margin:0 auto 18px;text-align:left;">
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.8px;color:#8A968D;font-family:'Space Grotesk';margin-bottom:10px;">CONTACT UNLOCKED</div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#15241C;">
+                <span style="color:#1C6B4A;">✉</span><span style="font-weight:600;">{{ connMentor.email }}</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:center;">
+              <button onClick="{{ connClose }}" style="background:#1C6B4A;color:#fff;border:none;border-radius:10px;padding:11px 22px;font-size:13.5px;font-weight:700;cursor:pointer;">Open conversation</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- DECLINED -->
+        <sc-if value="{{ connDeclined }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:8px 0 4px;">
+            <div style="width:52px;height:52px;border-radius:14px;background:#F1ECE4;color:#8A7B66;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px;">—</div>
+            <h3 style="font-family:'Space Grotesk';font-weight:700;font-size:20px;margin:0 0 8px;">{{ connMentor.firstName }} can't take this on right now</h3>
+            <p style="margin:0 auto 20px;max-width:390px;font-size:14px;line-height:1.55;color:#5E6E64;">No capacity at the moment — your slot is freed. Here are strongly-matched mentors who are open:</p>
+            <div style="display:flex;flex-direction:column;gap:9px;max-width:400px;margin:0 auto 18px;">
+              <sc-for list="{{ connAlternatives }}" as="a" hint-placeholder-count="2">
+                <button onClick="{{ a.onPick }}" style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border:1px solid #E6E4D6;border-radius:12px;padding:11px 13px;cursor:pointer;text-align:left;">
+                  <div style="position:relative;width:38px;height:38px;border-radius:10px;background:#1C6B4A;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;color:#CDEB6B;font-weight:700;font-size:12px;font-family:'Space Grotesk';">{{ a.initials }}<div style="position:absolute;inset:0;background-image:{{ a.photoBg }};background-size:cover;background-position:center;"></div></div>
+                  <div style="flex:1;"><div style="font-weight:700;font-size:14px;">{{ a.name }}</div><div style="font-size:12px;color:#8A968D;">{{ a.tierLabel }} · {{ a.statusLabel }}</div></div>
+                  <span style="color:#1C6B4A;font-weight:700;font-size:13px;">Request →</span>
+                </button>
+              </sc-for>
+            </div>
+            <button onClick="{{ connClose }}" style="background:#F2F0E6;color:#5E6E64;border:none;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">Close</button>
+          </div>
+        </sc-if>
+
+        <!-- BLOCKED · ALREADY ASSIGNED -->
+        <sc-if value="{{ connBlockedAssigned }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:8px 0 4px;">
+            <div style="width:52px;height:52px;border-radius:14px;background:#F4E9D4;color:#9A5B12;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 16px;">⚑</div>
+            <h3 style="font-family:'Space Grotesk';font-weight:700;font-size:20px;margin:0 0 8px;">You already have a mentor</h3>
+            <p style="margin:0 auto 20px;max-width:410px;font-size:14px;line-height:1.55;color:#5E6E64;">Your team is matched with <strong style="color:#15241C;">{{ connAssignedName }}</strong>. Teams hold one active mentor at a time — to connect with {{ connMentor.firstName }} instead, ask the GSC team to release your current match.</p>
+            <div style="display:flex;gap:10px;justify-content:center;">
+              <button onClick="{{ onRemoveAssignedModal }}" style="background:#1C6B4A;color:#fff;border:none;border-radius:10px;padding:11px 20px;font-size:13.5px;font-weight:700;cursor:pointer;">Request GSC team to remove</button>
+              <button onClick="{{ connClose }}" style="background:#F2F0E6;color:#5E6E64;border:none;border-radius:10px;padding:11px 20px;font-size:13.5px;font-weight:700;cursor:pointer;">Keep current</button>
+            </div>
+            <div style="font-size:11.5px;color:#A9B3AA;margin-top:13px;line-height:1.45;max-width:380px;margin-left:auto;margin-right:auto;">A GSC coordinator reviews release requests — your current match stays active until they confirm.</div>
+          </div>
+        </sc-if>
+
+        <!-- BLOCKED · AT REQUEST LIMIT -->
+        <sc-if value="{{ connBlockedCap }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:4px 0;">
+            <div style="text-align:center;margin-bottom:18px;">
+              <div style="width:52px;height:52px;border-radius:14px;background:#F4E9D4;color:#9A5B12;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 14px;">⚑</div>
+              <h3 style="font-family:'Space Grotesk';font-weight:700;font-size:20px;margin:0 0 8px;">You've reached your request limit</h3>
+              <p style="margin:0 auto;max-width:410px;font-size:14px;line-height:1.55;color:#5E6E64;">Teams can hold 3 active mentor requests at once. Withdraw one to free a slot, then send your request to {{ connMentor.firstName }}.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px;max-width:420px;margin:0 auto;">
+              <sc-for list="{{ connPendingList }}" as="pl" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;justify-content:space-between;background:#FBFAF4;border:1px solid #EFEDE2;border-radius:11px;padding:11px 14px;">
+                  <span style="font-size:13.5px;font-weight:600;color:#15241C;">{{ pl.name }}</span>
+                  <button onClick="{{ pl.onWithdraw }}" style="background:#FFFFFF;border:1px solid #E1DFD0;color:#9A5B12;border-radius:8px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;">Withdraw</button>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- BLOCKED · ALREADY PENDING THIS MENTOR -->
+        <sc-if value="{{ connAlready }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:8px 0 4px;">
+            <div style="width:52px;height:52px;border-radius:14px;background:#F4E9D4;color:#9A5B12;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 16px;">⏳</div>
+            <h3 style="font-family:'Space Grotesk';font-weight:700;font-size:20px;margin:0 0 8px;">Request already pending</h3>
+            <p style="margin:0 auto 20px;max-width:390px;font-size:14px;line-height:1.55;color:#5E6E64;">You already have an open request with {{ connMentor.firstName }} — one pending request per mentor. Wait for a reply, or withdraw it from your active requests.</p>
+            <button onClick="{{ connClose }}" style="background:#F2F0E6;color:#5E6E64;border:none;border-radius:10px;padding:11px 22px;font-size:13.5px;font-weight:700;cursor:pointer;">Close</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1320,&quot;height&quot;:900},&quot;showMatchScores&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Comfortable&quot;,&quot;options&quot;:[&quot;Comfortable&quot;,&quot;Compact&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = {
+      screen: 'directory',
+      signedIn: false,
+      onboarded: false,
+      pending: [],
+      maxPending: 3,
+      assignedId: null,
+      sort: 'az',
+      search: '',
+      filters: { themes:[], expertise:[], skills:[], regions:[], languages:[], availability:[] },
+      profileId: 'lenavoss',
+      onbStep: 1,
+      onb: { type:'team', title:'Team Solaris', theme:'Sustainable Energy', oneLiner:'Affordable solar microgrids that bring reliable power to off-grid villages in rural India.', needs:['Prototyping','Go-to-market','Fundraising'], regions:['Asia'], languages:['English','Hindi'], freeText:'' },
+      conn: { open:false, mentorId:null, status:'compose', msg:"Hi — we're Team Solaris, building solar microgrids for rural India. We have a working pilot and would love your guidance moving toward a fundable go-to-market. Would you be open to a short intro call?" }
+    };
+    this.allMentors = this.buildMentors();
+    this.recIds = ['lenavoss','richardhartung','jayprakashthakur','prithachatterjee','edwardsanders'];
+    this.recMeta = {
+      lenavoss:{rank:1,tier:'Strong fit',score:94,reasons:[['fit','Strong fit on energy & storage'],['skill','Go-to-market + prototyping'],['avail','3 slots open']]},
+      richardhartung:{rank:2,tier:'Strong fit',score:90,reasons:[['fit','Climate finance & fundraising'],['tz','Asia timezone overlap'],['avail','1 slot open']]},
+      jayprakashthakur:{rank:3,tier:'Good fit',score:84,reasons:[['skill','Technical & AI depth'],['lang','Speaks Hindi'],['tz','Shares your region']]},
+      prithachatterjee:{rank:4,tier:'Good fit',score:82,reasons:[['skill','Prototyping for bioenergy'],['tz','Shares your timezone (IST)'],['lang','Speaks Hindi']]},
+      edwardsanders:{rank:5,tier:'Good fit',score:79,reasons:[['fit','CDR + fundraising'],['skill','Finance & business modelling']]}
+    };
+  }
+
+  buildMentors(){
+    const raw = [
+      {id:'abbybauer',ext:'jpg',name:'Abby Bauer',title:'Program Manager, Climate & Energy',institute:'Google',country:'United States',region:'Americas',tz:'ET',track:'SE',expertise:['Sustainable Energy','Clean-energy storytelling','Grid reliability'],skills:['Storytelling & Communication','Systems Thinking'],languages:['English'],status:'open',cap:[4,1],email:'abby.bauer@google.com',bioSnippet:'Leads storytelling and narratives for Google\u2019s advanced energy work — geothermal, nuclear, long-duration storage and data-center demand flexibility.',bioFull:'Abby leads storytelling and narratives for Google\u2019s advanced clean-energy work, developing external content on solutions such as geothermal, nuclear and long-duration storage and their impact on electricity reliability, affordability and decarbonization. She studied Creative Writing and Sustainability Science & Practice at Stanford and is now based in NYC.'},
+      {id:'jayprakashthakur',ext:'png',name:'Jay Prakash Thakur',title:'Senior AI/ML Engineer',institute:'Microsoft',country:'United States',region:'Americas',tz:'PT',track:'SE',expertise:['AI Agents','AI / ML','LLMs'],skills:['Technical / Engineering','Data & AI'],languages:['English','Hindi'],status:'limited',cap:[3,2],email:'jay.thakur@microsoft.com',bioSnippet:'Senior AI/ML engineer specializing in agentic AI, multi-agent systems and GenAI; chairs an IEEE working group on agentic systems for sustainability.',bioFull:'Jay is a Senior AI/ML Engineer at Microsoft specializing in agentic AI, multi-agent systems, LLMs and GenAI, and a contributor to AutoGen. He chairs an IEEE Planet Positive working group on agentic food-waste management and is in the Stanford GSB LEAD program. Prior roles include ML at Amazon and frontier-AI research at Accenture Labs.'},
+      {id:'lenavoss',ext:'jpg',name:'Lena Voss',title:'Co-Founder',institute:'Lumera Energy',country:'Germany',region:'Europe',tz:'CET',track:'SE',expertise:['Battery Storage Systems','Sustainable Energy','Industrial electrification'],skills:['Go-to-market','Business Modelling','Prototyping'],languages:['English','German'],status:'open',cap:[3,0],email:'lena@lumera.energy',bioSnippet:'Co-founder of Lumera Energy, building AI-driven software that optimizes industrial battery storage and cuts energy costs.',bioFull:'Lena co-founded Lumera Energy, where she builds AI-driven software that optimizes industrial battery storage and reduces energy costs for industrial companies. With a mechanical-engineering background from UC Berkeley, TU Munich and the CDTM, she has worked across battery systems, electrification and commercial roles from stealth to scale-up, and is passionate about using software to unlock hardware\u2019s full potential.'},
+      {id:'edwardsanders',ext:'jpeg',name:'Edward Sanders',title:'Chief Executive Officer',institute:'Equatic',country:'United States',region:'Americas',tz:'PT',track:'AR',expertise:['Carbon Dioxide Removal','Climate mitigation'],skills:['Fundraising','Business Modelling','Finance'],languages:['English'],status:'limited',cap:[2,1],email:'ed@equatic.tech',bioSnippet:'CEO of Equatic, an early-stage climate-tech company spun out of UCLA, with experience across global industrial operations and new ventures.',bioFull:'Currently CEO of Equatic, an early-stage carbon-removal company spun out of UCLA, Edward brings experience across global industrial operations and new ventures, and holds an MBA from Stanford GSB. He helps founders sharpen the path from technology to a fundable, scalable business.'},
+      {id:'jenniferblank',ext:'jpg',name:'Jennifer Blank',title:'Senior Research Scientist',institute:'Blue Marble Space',country:'United States',region:'Americas',tz:'PT',track:'SE',expertise:['Emerging CDR technologies','Field robotics & AI','Geochemistry'],skills:['Systems Thinking','Impact Measurement'],languages:['English'],status:'open',cap:[5,2],email:'jen.blank@bmsis.org',bioSnippet:'Senior researcher with Blue Marble Space and NASA Ames; assesses emerging technologies for scalable, energy-efficient atmospheric carbon removal.',bioFull:'Jen is a Senior Researcher and Educator with the Blue Marble Space Institute and NASA Ames, spanning geochemistry, astrobiology and planetary science. She served on the Mars Curiosity science team and led the NASA BRAILLE Mars-analog project. As a sustainability subject-matter expert she assesses emerging technologies for scalable, energy-efficient atmospheric CDR.'},
+      {id:'gokcegizer',ext:'jpeg',name:'Gokce Gizer-Clover',title:'Founder',institute:'Beyond42',country:'United Kingdom',region:'Europe',tz:'GMT',track:'AR',expertise:['Climate Adaptation','Startup strategy','Leadership & culture'],skills:['Storytelling & Communication','Fundraising','Business Modelling'],languages:['English','Turkish'],status:'open',cap:[6,3],email:'gg@beyond42.co',bioSnippet:'Serial entrepreneur, advisor and coach supporting founders from early ideas to fundraising and scaling across 20+ countries.',bioFull:'GG is a serial entrepreneur and coach supporting founders from early ideas to fundraising and scaling. She combines hands-on startup strategy with deep expertise in leadership and culture, holds an MSc in Organizational Change, and has worked with hundreds of founders across 20+ countries as Contest Director of the Extreme Tech Challenge.'},
+      {id:'richardhartung',ext:'jpg',name:'Richard Hartung',title:'Director',institute:'Transcarta',country:'Singapore',region:'Asia',tz:'SGT',track:'SE',expertise:['Investing in Startups','Climate finance'],skills:['Fundraising','Go-to-market'],languages:['English'],status:'limited',cap:[3,2],email:'richard@transcarta.com',bioSnippet:'Writer, startup advisor and board member focused on sustainability; co-founder of Asia Sustainability Angels.',bioFull:'Richard is a writer, startup advisor and volunteer board member focused on sustainability, and co-founder of Asia Sustainability Angels. A former banker and retail-banking strategy consultant, he serves on several non-profit boards and holds an MBA from Stanford University.'},
+      {id:'minailkoz',ext:'png',name:'Mina Ilkoz',title:'Co-Founder',institute:'UP School',country:'Turkey',region:'Europe',tz:'TRT',track:'AR',expertise:['Climate Adaptation','EdTech','Community building'],skills:['Storytelling & Communication','Community Engagement'],languages:['English','Turkish'],status:'open',cap:[4,1],email:'mina@upschool.io',bioSnippet:'Founder of UP School, an edtech initiative empowering women in technology; recognized as Young Woman Entrepreneur of the Year.',bioFull:'Mina was part of the founding team of Turkcell\u2019s crowdfunding platform and later founded UP School, an education-technology initiative empowering women to become role models in tech. UP School has trained more than 6,900 women and was featured in Times Square after selection by the Nasdaq Entrepreneurship Center.'},
+      {id:'prithachatterjee',ext:'jpeg',name:'Pritha Chatterjee',title:'Associate Professor & Head, Climate Change',institute:'IIT Hyderabad',country:'India',region:'Asia',tz:'IST',track:'SE',expertise:['Bioenergy','Wastewater treatment','Microbial fuel cells'],skills:['Prototyping','Technical / Engineering'],languages:['English','Hindi'],status:'full',cap:[2,2],email:'pritha@iith.ac.in',bioSnippet:'Associate Professor in Civil Engineering and Head of Climate Change at IIT Hyderabad, focused on wastewater treatment and bioenergy.',bioFull:'Pritha is an Associate Professor in Civil Engineering and Head of the Department of Climate Change at IIT Hyderabad. With a background in environmental engineering, her research spans microbial fuel cells, nutrient recovery from wastewater and biofuels from microalgae, with around 50 publications in five years of research.'},
+      {id:'umutcanduman',ext:'jpg',name:'Umutcan Duman',title:'CEO & Co-founder',institute:'Evreka',country:'Netherlands & Turkey',region:'Europe',tz:'CET',track:'AR',expertise:['Waste Management','Circularity'],skills:['Business Modelling','Go-to-market','Systems Thinking'],languages:['English','Turkish'],status:'open',cap:[4,2],email:'umutcan@evreka.co',bioSnippet:'Co-founder & CEO of Evreka, a sustainability-tech company active in 32 countries; two-time Forbes 30 Under 30.',bioFull:'Umutcan is Co-founder & CEO of Evreka, a waste-management and circularity tech company active in 32 countries with 5M+ in investment. A two-time Forbes 30 Under 30 and Fortune 40 Under 40, he mentors 100+ teams across 30+ national and international programs.'},
+      {id:'joycedickerson',ext:'jpg',name:'Joyce Dickerson',title:'VP, Sustainability & ESG (Digital Infrastructure)',institute:'Ares Management',country:'United States',region:'Americas',tz:'ET',track:'SE',expertise:['Data centers & digital infrastructure','Carbon accounting'],skills:['Impact Measurement','Systems Thinking'],languages:['English'],status:'paused',cap:[3,3],email:'joyce.dickerson@aresmgmt.com',bioSnippet:'A decade in data-center and IT sustainability strategy; former Global Lead for Data Center Sustainability at Google.',bioFull:'Joyce has over a decade in global data-center and IT sustainability strategy and operations. Previously Global Lead for Data Center Sustainability at Google, she spearheaded carbon accounting, energy efficiency and an internal data-center rating system, and earlier led Sustainable IT at Stanford. BSIE and MBA from Stanford.'},
+      {id:'aviramrozin',ext:'jpg',name:'Aviram Rozin',title:'Founder & International Director',institute:'Sadhana Forest',country:'India',region:'Asia',tz:'IST',track:'AR',expertise:['Ecosystem Restoration','Food security','Agroecology'],skills:['Community Engagement','Systems Thinking'],languages:['English'],status:'open',cap:[5,2],email:'aviram@sadhanaforest.org',bioSnippet:'Founder of Sadhana Forest, leading environmental restoration and long-term food security across off-grid centers in four countries.',bioFull:'Aviram founded Sadhana Forest in 2003, focusing on environmental restoration and long-term food security. The volunteer-led organization trains communities in land restoration and plants drought-resistant, food-bearing trees across off-grid centers in India, Haiti, Kenya and Namibia, building climate resilience. He brings over three decades of mentoring experience.'}
+    ];
+    const trackMap = {
+      SE:{label:'Sustainable Energy', pill:'background:#F4E9D4;color:#9A5B12;'},
+      AR:{label:'Adaptation & Resilience', pill:'background:#DBEBEE;color:#1E6473;'}
+    };
+    const statusMap = {
+      open:{label:'Open', fg:'#1C6B4A', bg:'#E4F0E8'},
+      limited:{label:'Limited', fg:'#9A5B12', bg:'#F4E9D4'},
+      full:{label:'Full', fg:'#8A8F8B', bg:'#ECEBE0'},
+      paused:{label:'Paused', fg:'#6B7280', bg:'#ECEBE0'}
+    };
+    return raw.map(m=>{
+      const t = trackMap[m.track], s = statusMap[m.status];
+      const initials = m.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+      const pct = m.cap[0] ? Math.round((m.cap[1]/m.cap[0])*100) : 100;
+      return Object.assign({}, m, {
+        initials,
+        firstName: m.name.split(' ')[0],
+        photo: 'https://gsc-stanford.b-cdn.net/Mentors/'+m.id+'.'+m.ext,
+        photoBg: 'url("https://gsc-stanford.b-cdn.net/Mentors/'+m.id+'.'+m.ext+'")',
+        trackLabel: t.label,
+        trackPill: 'border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;'+t.pill,
+        statusLabel: s.label,
+        statusPill: 'display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;flex:none;color:'+s.fg+';background:'+s.bg+';',
+        statusDot: 'width:6px;height:6px;border-radius:99px;background:'+s.fg+';',
+        topSkills: m.skills.slice(0,2),
+        locationLine: m.country+' · '+m.region+' / '+m.tz,
+        languagesLine: m.languages.join(', '),
+        capacityText: m.cap[1]+' / '+m.cap[0]+' connections',
+        capPct: pct,
+        officeHours: m.status==='paused' ? 'Not taking new mentees right now.' : (m.status==='full' ? 'At capacity this season.' : 'Office hours: by request · '+m.tz)
+      });
+    });
+  }
+
+  // photo url fix (some are png)
+  photoFor(m){
+    const png = ['chendong','chenqun','duxiaoze','gaojihui','gaoming','gongliang'];
+    return m.photo;
+  }
+
+  getMentor(id){ return this.allMentors.find(m=>m.id===id); }
+
+  // ---- filtering ----
+  matchesFilters(m){
+    const f = this.state.filters;
+    const q = this.state.search.trim().toLowerCase();
+    if(q){
+      const hay = (m.name+' '+m.title+' '+m.institute+' '+m.expertise.join(' ')+' '+m.skills.join(' ')).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    if(f.themes.length && !f.themes.includes(m.trackLabel)) return false;
+    if(f.skills.length && !m.skills.some(s=>f.skills.includes(s))) return false;
+    if(f.expertise.length && !m.expertise.some(e=>f.expertise.includes(e))) return false;
+    if(f.regions.length && !f.regions.includes(m.region)) return false;
+    if(f.languages.length && !m.languages.some(l=>f.languages.includes(l))) return false;
+    if(f.availability.length && !f.availability.includes(m.statusLabel)) return false;
+    return true;
+  }
+
+  toggleFilter(dim, val){
+    this.setState(s=>{
+      const arr = s.filters[dim].slice();
+      const i = arr.indexOf(val);
+      if(i>=0) arr.splice(i,1); else arr.push(val);
+      return { filters: Object.assign({}, s.filters, {[dim]:arr}) };
+    });
+  }
+
+  buildFacets(visiblePool){
+    const f = this.state.filters;
+    const count = (pred)=> this.allMentors.filter(pred).length;
+    const opt = (dim,label,val,pred)=>({
+      label, value:val, count: count(pred),
+      checked: f[dim].includes(val),
+      toggle: ()=>this.toggleFilter(dim,val),
+      get rowStyle(){return 'display:flex;align-items:center;gap:9px;font-size:13px;color:#3c4a42;cursor:pointer;padding:5px 0;font-weight:500;';},
+      get boxStyle(){const on=f[dim].includes(val);return 'width:16px;height:16px;border-radius:5px;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;border:1.5px solid '+(on?'#1C6B4A':'#CFCDBE')+';background:'+(on?'#1C6B4A':'#fff')+';';},
+      get check(){return f[dim].includes(val)?'✓':'';}
+    });
+    const skills = ['Prototyping','Go-to-market','Fundraising','Business Modelling','Technical / Engineering','Storytelling & Communication','Systems Thinking','Data & AI','Community Engagement','Impact Measurement','Finance'];
+    const langs = ['English','German','Hindi','Turkish'];
+    return [
+      { title:'THEME', options:[ opt('themes','Sustainable Energy','Sustainable Energy',m=>m.trackLabel==='Sustainable Energy'), opt('themes','Adaptation & Resilience','Adaptation & Resilience',m=>m.trackLabel==='Adaptation & Resilience') ] },
+      { title:'AVAILABILITY', options:[ opt('availability','Open','Open',m=>m.statusLabel==='Open'), opt('availability','Limited','Limited',m=>m.statusLabel==='Limited'), opt('availability','Full','Full',m=>m.statusLabel==='Full'), opt('availability','Paused','Paused',m=>m.statusLabel==='Paused') ] },
+      { title:'SKILLS', options: skills.filter(sk=>this.allMentors.some(m=>m.skills.includes(sk))).map(sk=>opt('skills',sk,sk,m=>m.skills.includes(sk))) },
+      { title:'REGION', options:[ opt('regions','Americas','Americas',m=>m.region==='Americas'), opt('regions','Europe','Europe',m=>m.region==='Europe'), opt('regions','Asia','Asia',m=>m.region==='Asia') ] },
+      { title:'LANGUAGE', options: langs.filter(l=>this.allMentors.some(m=>m.languages.includes(l))).map(l=>opt('languages',l,l,m=>m.languages.includes(l))) }
+    ];
+  }
+
+  activeChips(){
+    const f = this.state.filters, chips=[];
+    const dims = ['themes','availability','skills','regions','languages','expertise'];
+    dims.forEach(dim=>{ f[dim].forEach(v=>{ chips.push({ label:v, remove:()=>this.toggleFilter(dim,v) }); }); });
+    return chips;
+  }
+  hasFilters(){ const f=this.state.filters; return Object.keys(f).some(k=>f[k].length>0) || this.state.search.trim()!==''; }
+  clearAll(){ this.setState({ filters:{themes:[],expertise:[],skills:[],regions:[],languages:[],availability:[]}, search:'' }); }
+
+  // ---- onboarding ----
+  onbToggle(dim,val){
+    this.setState(s=>{
+      const arr=s.onb[dim].slice(); const i=arr.indexOf(val);
+      if(i>=0) arr.splice(i,1); else arr.push(val);
+      return { onb: Object.assign({}, s.onb, {[dim]:arr}) };
+    });
+  }
+  onbSet(key,val){ this.setState(s=>({ onb: Object.assign({}, s.onb, {[key]:val}) })); }
+  onbNext(){
+    if(this.state.onbStep>=4){ this.setState({ signedIn:true, onboarded:true, screen:'recommended', onbStep:1 }); }
+    else this.setState(s=>({ onbStep: s.onbStep+1 }));
+  }
+  onbBack(){ if(this.state.onbStep>1) this.setState(s=>({ onbStep: s.onbStep-1 })); }
+
+  // ---- connection ----
+  openConn(id){
+    const s=this.state; let status='compose';
+    if(s.assignedId) status='blocked_assigned';
+    else if(s.pending.includes(id)) status='already';
+    else if(s.pending.length>=s.maxPending) status='blocked_cap';
+    this.setState(prev=>({ conn: Object.assign({}, prev.conn, {open:true, mentorId:id, status}) }));
+  }
+  setConnStatus(st){ this.setState(s=>({ conn: Object.assign({}, s.conn, {status:st}) })); }
+  closeConn(){ this.setState(s=>({ conn: Object.assign({}, s.conn, {open:false}) })); }
+  connSend(){ this.setState(s=>({ pending: s.pending.includes(s.conn.mentorId)?s.pending:[...s.pending, s.conn.mentorId], conn: Object.assign({}, s.conn, {status:'requested'}) })); }
+  connAccept(){ this.setState(s=>({ assignedId: s.conn.mentorId, pending: s.pending.filter(p=>p!==s.conn.mentorId), conn: Object.assign({}, s.conn, {status:'accepted'}) })); }
+  connDecline(){ this.setState(s=>({ pending: s.pending.filter(p=>p!==s.conn.mentorId), conn: Object.assign({}, s.conn, {status:'declined'}) })); }
+  withdraw(id){ this.setState(s=>({ pending: s.pending.filter(p=>p!==id) })); }
+  withdrawFromModal(id){ this.setState(s=>{ const np=s.pending.filter(p=>p!==id); return { pending:np, conn:Object.assign({},s.conn,{status: np.length<s.maxPending?'compose':'blocked_cap'}) }; }); }
+  removeAssigned(){ this.setState({ assignedId:null }); }
+  setScenario(kind){
+    if(kind==='fresh') this.setState({pending:[],assignedId:null});
+    else if(kind==='two') this.setState({pending:['richardhartung','edwardsanders'],assignedId:null});
+    else if(kind==='cap') this.setState({pending:['richardhartung','edwardsanders','jayprakashthakur'],assignedId:null});
+    else if(kind==='assigned') this.setState({assignedId:'lenavoss',pending:[]});
+  }
+  reqState(m){
+    const s=this.state;
+    if(!s.signedIn) return 'signin';
+    if(!s.onboarded) return 'gate';
+    if(s.assignedId) return 'assigned';
+    if(s.pending.includes(m.id)) return 'pending';
+    if(m.status==='full') return 'full';
+    if(m.status==='paused') return 'paused';
+    if(s.pending.length>=s.maxPending) return 'cap';
+    return 'ok';
+  }
+  reqButton(rstate,id){
+    const labels={signin:'Sign in to request',gate:'Finish match setup',assigned:'Mentor assigned',pending:'Request pending',full:'Mentor is full',paused:'Paused',cap:'Withdraw one to apply',ok:'Request intro'};
+    const green='width:100%;background:#1C6B4A;color:#fff;border:none;border-radius:10px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;';
+    const attn='width:100%;background:#FFFFFF;color:#9A5B12;border:1.5px solid #EAD6AE;border-radius:10px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;';
+    const off='width:100%;background:#F2F0E6;color:#A9B3AA;border:none;border-radius:10px;padding:9px;font-size:13px;font-weight:700;cursor:not-allowed;';
+    const clickable = rstate==='ok'||rstate==='cap'||rstate==='assigned';
+    return { onRequest: clickable?()=>this.openConn(id):()=>{}, label:labels[rstate], style: rstate==='ok'?green:((rstate==='cap'||rstate==='assigned')?attn:off) };
+  }
+
+  openProfile(id){ this.setState({ profileId:id, screen:'profile' }); }
+
+  pillStyle(active, dark){
+    if(dark){ return 'border:none;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;'+(active?'background:#7C5CBF;color:#fff;':'background:transparent;color:#B3A6D0;'); }
+    return 'border:none;border-radius:999px;padding:7px 15px;font-size:13px;font-weight:600;cursor:pointer;'+(active?'background:#1C6B4A;color:#fff;':'background:transparent;color:#5E6E64;');
+  }
+
+  renderVals(){
+    const st = this.state;
+    const showScores = this.props.showMatchScores ?? true;
+    const density = this.props.density ?? 'Comfortable';
+    const signedIn = st.signedIn;
+    const onboarded = st.onboarded;
+    const gated = signedIn && !onboarded;
+    const atCap = st.pending.length >= st.maxPending;
+    const isAssigned = !!st.assignedId;
+    const assignedMentor = isAssigned ? this.getMentor(st.assignedId) : null;
+    const scenDefs=[['fresh','Fresh'],['two','2 active'],['cap','At limit'],['assigned','Assigned']];
+    const scenarioBtns=scenDefs.map(d=>({label:d[1],onPick:()=>this.setScenario(d[0]),style:'background:#fff;border:1px solid #C9BEE6;color:#7C5CBF;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;'}));
+
+    // directory
+    let dir = this.allMentors.filter(m=>this.matchesFilters(m));
+    if(st.sort==='az') dir = dir.slice().sort((a,b)=>a.name.localeCompare(b.name));
+    else if(st.sort==='avail'){ const order={Open:0,Limited:1,Paused:2,Full:3}; dir=dir.slice().sort((a,b)=>order[a.statusLabel]-order[b.statusLabel]); }
+    else if(st.sort==='rec'){ const ri=this.recIds; dir=dir.slice().sort((a,b)=>{const ia=ri.indexOf(a.id),ib=ri.indexOf(b.id); return (ia<0?99:ia)-(ib<0?99:ib);}); }
+    const dirOut = dir.map(m=>Object.assign({}, m, { onOpen:()=>this.openProfile(m.id) }));
+
+    // recommended
+    const reasonStyle = (kind)=>{
+      const map={fit:['#E4F0E8','#1C6B4A'],skill:['#EEF0E6','#5E6E64'],tz:['#DBEBEE','#1E6473'],avail:['#F4E9D4','#9A5B12'],lang:['#EDE7F0','#6B5B8A']};
+      const c=map[kind]||map.skill;
+      return { style:'display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;color:'+c[1]+';background:'+c[0]+';', dot:'width:5px;height:5px;border-radius:99px;background:'+c[1]+';' };
+    };
+    const recommended = this.recIds.map(id=>{
+      const m=this.getMentor(id), meta=this.recMeta[id];
+      const strong = meta.tier==='Strong fit';
+      const rb = this.reqButton(this.reqState(m), m.id);
+      return Object.assign({}, m, {
+        rank:meta.rank,
+        rankStyle:'font-size:11px;font-weight:700;color:#8A968D;background:#F2F0E6;border-radius:7px;padding:2px 8px;font-family:Space Grotesk;',
+        tierLabel:meta.tier,
+        tierPill:'display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;white-space:nowrap;flex:none;'+(strong?'background:#1C6B4A;color:#fff;':'background:#EEF0E6;color:#5E6E64;'),
+        tierDot:'width:6px;height:6px;border-radius:99px;background:'+(strong?'#CDEB6B':'#A9B3AA')+';',
+        scoreLabel:meta.score+'% match',
+        roleLine:m.title+' · '+m.institute+' · '+m.region+' / '+m.tz,
+        reasons:meta.reasons.map(r=>{const rs=reasonStyle(r[0]);return {text:r[1],style:rs.style,dot:rs.dot};}),
+        onOpen:()=>this.openProfile(m.id),
+        onRequest: rb.onRequest,
+        reqBtnLabel: rb.label,
+        reqBtnStyle: rb.style
+      });
+    });
+
+    // profile
+    const p = this.getMentor(st.profileId);
+    const pstate = this.reqState(p);
+    const pLabels={signin:'Sign in to request intro',gate:'Finish match setup to request',assigned:'You have a mentor assigned',pending:'Request pending',full:'Mentor is at capacity',paused:'Not accepting mentees',cap:'At request limit (3/3)',ok:'Request intro'};
+    const pNotes={
+      signin:'Browsing is open to everyone. Sign in as a participant to request an intro.',
+      gate:'Complete the one-time match setup before contacting mentors.',
+      assigned:'Your team already holds an active mentor. Ask the GSC team to release it to connect with someone new.',
+      pending:'You already have a pending request with this mentor.',
+      full:'This mentor has no open slots this season.',
+      paused:'Check back later or explore similar mentors.',
+      cap:'You have 3 active requests. Withdraw one to free a slot.',
+      ok:'Double opt-in — contact unlocks only after '+p.firstName+' accepts.'
+    };
+    const pGreen='background:#1C6B4A;color:#fff;cursor:pointer;', pDark='background:#11281D;color:#CDEB6B;cursor:pointer;', pAttn='background:#FFFFFF;color:#9A5B12;border:1.5px solid #EAD6AE;cursor:pointer;', pOff='background:#F2F0E6;color:#A9B3AA;cursor:not-allowed;';
+    const pStyleMap={signin:pDark,gate:pDark,ok:pGreen,cap:pAttn,assigned:pAttn,pending:pOff,full:pOff,paused:pOff};
+    const profile = Object.assign({}, p, {
+      capacityBarStyle:'height:100%;width:'+p.capPct+'%;background:'+(p.status==='full'||p.status==='paused'?'#C0BBA8':'#1C6B4A')+';border-radius:99px;',
+      primaryLabel: pLabels[pstate],
+      primaryStyle: 'width:100%;margin-top:16px;border:none;border-radius:12px;padding:13px;font-size:14.5px;font-weight:700;'+pStyleMap[pstate],
+      onPrimary: pstate==='signin'?()=>this.setState({signedIn:true,sort:'rec',onboarded:false}):(pstate==='gate'?()=>this.setState({screen:'onboarding'}):((pstate==='ok'||pstate==='cap'||pstate==='assigned')?()=>this.openConn(p.id):()=>{})),
+      actionNote: pNotes[pstate]
+    });
+
+    // onboarding views
+    const onbStepDefs=[{n:1,l:'About you'},{n:2,l:'Your project'},{n:3,l:'What you need'},{n:4,l:'Preferences'}];
+    const onbSteps=onbStepDefs.map(d=>{
+      const done=st.onbStep>d.n, cur=st.onbStep===d.n;
+      return { num: done?'✓':String(d.n), label:d.l,
+        rowStyle:'display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px;font-size:13.5px;font-weight:600;'+(cur?'background:#1d4631;color:#fff;':'color:'+(done?'#9FC3AC':'#5E7A66')+';'),
+        numStyle:'width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;flex:none;'+(cur?'background:#CDEB6B;color:#11281D;':(done?'background:#2c5340;color:#CDEB6B;':'background:#1d4631;color:#5E7A66;')) };
+    });
+    const needOpts=['Solution Design','Problem Definition','Prototyping','Go-to-market','Fundraising','Business Modelling','Storytelling & Communication','Impact Measurement','Technical / Engineering','Policy & Governance'];
+    const chipStyle=(on)=>'border:1.5px solid '+(on?'#1C6B4A':'#E1DFD0')+';background:'+(on?'#E9F1EB':'#fff')+';color:'+(on?'#1C6B4A':'#5E6E64')+';border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;';
+    const onbNeedOptions=needOpts.map(n=>({label:n,style:chipStyle(st.onb.needs.includes(n)),toggle:()=>this.onbToggle('needs',n)}));
+    const onbRegionOptions=['Americas','Europe','Asia','Africa'].map(r=>({label:r,style:chipStyle(st.onb.regions.includes(r)),toggle:()=>this.onbToggle('regions',r)}));
+    const onbLangOptions=['English','German','Hindi','Turkish','Mandarin'].map(l=>({label:l,style:chipStyle(st.onb.languages.includes(l)),toggle:()=>this.onbToggle('languages',l)}));
+    const bigCard=(on)=>'border:1.5px solid '+(on?'#1C6B4A':'#E1DFD0')+';background:'+(on?'#E9F1EB':'#fff')+';border-radius:14px;padding:18px;text-align:center;cursor:pointer;';
+    const themeBtn=(on)=>'border:1.5px solid '+(on?'#1C6B4A':'#E1DFD0')+';background:'+(on?'#E9F1EB':'#fff')+';color:'+(on?'#1C6B4A':'#3c4a42')+';border-radius:13px;padding:15px;font-size:14px;font-weight:600;cursor:pointer;text-align:left;';
+
+    // connection
+    const cm = st.conn.mentorId ? this.getMentor(st.conn.mentorId) : this.allMentors[0];
+    const cstatus = st.conn.status;
+    const connStepDefs=[{k:'requested',i:'1',l:'Requested'},{k:'accepted',i:'2',l:'Accepted'},{k:'connected',i:'✓',l:'Connected'}];
+    const stageIdx = cstatus==='compose'?-1:(cstatus==='requested'?0:(cstatus==='accepted'?2:0));
+    const connSteps=connStepDefs.map((d,i)=>{
+      const reached = i<=stageIdx || (cstatus==='accepted');
+      const active = (cstatus==='requested'&&i===0)||(cstatus==='accepted'&&i>=1);
+      const on = cstatus==='accepted' ? true : (cstatus==='requested'? i===0 : false);
+      const col = on?'#1C6B4A':'#C9C6B6';
+      return { icon:d.i, label:d.l, showLine:i<2,
+        dotStyle:'width:24px;height:24px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none;color:#fff;background:'+col+';',
+        labelStyle:'font-size:12px;font-weight:600;margin-left:8px;color:'+(on?'#15241C':'#A9B3AA')+';',
+        lineStyle:'flex:1;height:2px;margin:0 10px;border-radius:2px;background:'+(on&&cstatus==='accepted'?'#1C6B4A':'#E1DFD0')+';' };
+    });
+    const altMentors=['gokcegizer','umutcanduman'].map(id=>{const m=this.getMentor(id);return Object.assign({},m,{tierLabel:'Good fit',onPick:()=>this.openConn(id)});});
+
+    const navDefs=[['directory','Browse directory'],['recommended','Recommended'],['profile','Mentor profile'],['onboarding','Find mentors']];
+    const navViews=navDefs.map(d=>({label:d[1],style:this.pillStyle(st.screen===d[0],true),go:()=>this.setState({screen:d[0]})}));
+    const sortDefs=[['az','A\u2013Z'],['rec','Recommended'],['avail','Most available']];
+    const sortOptions=sortDefs.map(d=>({label:d[1],style:this.pillStyle(st.sort===d[0],false),go:()=>this.setState({sort:d[0]})}));
+
+    return {
+      // shell
+      signedIn, guest: !signedIn,
+      isDirectory: st.screen==='directory' && !gated, isRecommended: st.screen==='recommended' && !gated, isProfile: st.screen==='profile', isOnboarding: st.screen==='onboarding',
+      isGate: gated && (st.screen==='directory'||st.screen==='recommended'),
+      isAssigned, showAppsBar: signedIn && onboarded && !isAssigned,
+      assignedName: assignedMentor?assignedMentor.name:'', appCount: st.pending.length, maxPending: st.maxPending,
+      pendingChips: st.pending.map(id=>{const mm=this.getMentor(id);return {name:mm.name, onWithdraw:()=>this.withdraw(id)};}),
+      onRemoveAssigned:()=>this.removeAssigned(), scenarioBtns,
+      navViews, sortOptions,
+      identityNote: signedIn ? 'Signed in as Team Solaris (mentee)' : 'Browsing as guest',
+      guestPillStyle:this.pillStyle(!signedIn,true), menteePillStyle:this.pillStyle(signedIn,true),
+      signInGuest:()=>this.setState({signedIn:false, sort:'az'}), signInMentee:()=>this.setState({signedIn:true, sort:'rec', onboarded:false, pending:[], assignedId:null}),
+      goDirectory:()=>this.setState({screen:'directory'}), goOnboarding:()=>this.setState({screen:'onboarding'}), goBack:()=>this.setState({screen: signedIn?'recommended':'directory'}),
+      showMatchScores: showScores,
+
+      // directory
+      search: st.search, onSearch:(e)=>this.setState({search:e.target.value}),
+      facetGroups: this.buildFacets(dir),
+      activeChips: this.activeChips(), hasFilters: this.hasFilters(), clearAll:()=>this.clearAll(),
+      directoryMentors: dirOut, resultCount: dirOut.length+' mentor'+(dirOut.length===1?'':'s'), noResults: dirOut.length===0,
+      gridStyle: 'display:grid;grid-template-columns:repeat(auto-fill,minmax('+(density==='Compact'?'255px':'300px')+',1fr));gap:16px;',
+
+      // recommended
+      recommended, recCount: recommended.length+' matches',
+
+      // profile
+      profile,
+
+      // onboarding
+      onbSteps, onbS1:st.onbStep===1, onbS2:st.onbStep===2, onbS3:st.onbStep===3, onbS4:st.onbStep===4,
+      onb: st.onb,
+      onbPickTeam:()=>this.onbSet('type','team'), onbPickIndiv:()=>this.onbSet('type','individual'),
+      onbTeamStyle:bigCard(st.onb.type==='team'), onbIndivStyle:bigCard(st.onb.type==='individual'),
+      onbSetTitle:(e)=>this.onbSet('title',e.target.value),
+      onbThemeSE:()=>this.onbSet('theme','Sustainable Energy'), onbThemeAR:()=>this.onbSet('theme','Adaptation & Resilience'),
+      onbThemeSEStyle:themeBtn(st.onb.theme==='Sustainable Energy'), onbThemeARStyle:themeBtn(st.onb.theme==='Adaptation & Resilience'),
+      onbSetOneLiner:(e)=>this.onbSet('oneLiner',e.target.value), onbSetFree:(e)=>this.onbSet('freeText',e.target.value),
+      onbNeedOptions, onbRegionOptions, onbLangOptions,
+      onbNext:()=>this.onbNext(), onbBack:()=>this.onbBack(),
+      onbNextLabel: st.onbStep>=4 ? 'See your matches →' : 'Continue',
+      onbBackStyle: st.onbStep>1 ? 'background:none;border:1px solid #E1DFD0;border-radius:999px;padding:11px 18px;font-size:13.5px;font-weight:600;color:#5E6E64;cursor:pointer;' : 'visibility:hidden;border:none;background:none;padding:11px 18px;',
+      onbStepLabel: 'Step '+st.onbStep+' of 4',
+
+      // connection
+      connOpen: st.conn.open, connMentor: cm,
+      connTitle: (cstatus==='blocked_assigned'||cstatus==='blocked_cap'||cstatus==='already')?'Before you request':(cstatus==='compose'?'Request an intro':'Intro request'),
+      connShowStepper: ['compose','requested','accepted'].includes(cstatus),
+      connCompose: cstatus==='compose', connRequested: cstatus==='requested', connAccepted: cstatus==='accepted', connDeclined: cstatus==='declined',
+      connBlockedAssigned: cstatus==='blocked_assigned', connBlockedCap: cstatus==='blocked_cap', connAlready: cstatus==='already',
+      connAssignedName: assignedMentor?assignedMentor.name:'', connAssignedFirst: assignedMentor?assignedMentor.firstName:'',
+      connPendingList: st.pending.map(id=>{const mm=this.getMentor(id);return {name:mm.name, onWithdraw:()=>this.withdrawFromModal(id)};}),
+      onRemoveAssignedModal:()=>{ this.removeAssigned(); this.closeConn(); },
+      connSteps, connMsg: st.conn.msg, connSetMsg:(e)=>this.setState(s=>({conn:Object.assign({},s.conn,{msg:e.target.value})})),
+      connSend:()=>this.connSend(), connAccept:()=>this.connAccept(), connDecline:()=>this.connDecline(), connClose:()=>this.closeConn(),
+      connAlternatives: altMentors
+    };
+  }
+}
+</script>
+</body>
+</html>
