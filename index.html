@@ -348,6 +348,299 @@
     </div>
     </sc-if>
 
+    <!-- ============ WORKSPACE (POST-MATCH) ============ -->
+    <sc-if value="{{ isWorkspace }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:24px 0 60px;">
+
+      <sc-if value="{{ wsEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:520px;margin:60px auto;text-align:center;background:#FFFFFF;border:1px solid #E6E4D6;border-radius:18px;padding:42px 34px;">
+          <div style="width:54px;height:54px;border-radius:14px;background:#EEF4EF;color:#1C6B4A;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 18px;">◐</div>
+          <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:23px;letter-spacing:-0.5px;margin:0 0 10px;">No active mentorship yet</h2>
+          <p style="margin:0 0 22px;font-size:14.5px;line-height:1.55;color:#5E6E64;">Once a mentor accepts your team, this is where you'll work together — a running thread, shared files with comments, and a few light milestones.</p>
+          <div style="display:flex;gap:10px;justify-content:center;">
+            <button onClick="{{ wsGoBrowse }}" style="background:#1C6B4A;color:#fff;border:none;border-radius:999px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer;">Find a mentor</button>
+            <button onClick="{{ wsTryDemo }}" style="background:#F2F0E6;color:#5E6E64;border:none;border-radius:999px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer;">Preview with a demo mentor</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ wsHasMentor }}" hint-placeholder-val="{{ true }}">
+
+        <!-- demo: workspace scenario switcher -->
+        <div style="background:rgba(124,92,191,0.07);border:1px dashed #C9BEE6;border-radius:12px;padding:10px 14px;margin-bottom:18px;display:flex;align-items:center;gap:11px;flex-wrap:wrap;">
+          <span style="font-size:10.5px;font-weight:700;letter-spacing:0.6px;color:#7C5CBF;font-family:'Space Grotesk';white-space:nowrap;">◆ DEMO · ENGAGEMENT STAGE</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <sc-for list="{{ wsScenBtns }}" as="b" hint-placeholder-count="4">
+              <button onClick="{{ b.onPick }}" style="{{ b.style }}">{{ b.label }}</button>
+            </sc-for>
+          </div>
+          <span style="font-size:11px;color:#9A8FC0;font-style:italic;">Skip across the mentorship lifecycle.</span>
+        </div>
+
+        <!-- HERO (compact, no strict progress) -->
+        <div style="background:linear-gradient(105deg,#11281D,#1d4631);border-radius:20px;padding:22px 26px;color:#F4F2E9;margin-bottom:18px;">
+          <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+            <div style="position:relative;width:66px;height:66px;border-radius:15px;background:#1C6B4A;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;color:#CDEB6B;font-weight:700;font-family:'Space Grotesk';font-size:20px;">{{ wsMentor.initials }}<div style="position:absolute;inset:0;background-image:{{ wsMentor.photoBg }};background-size:cover;background-position:center;"></div></div>
+            <div style="flex:1;min-width:280px;">
+              <div style="font-size:11px;font-weight:700;letter-spacing:1.3px;color:#CDEB6B;font-family:'Space Grotesk';margin-bottom:6px;">{{ wsCohortPill }}</div>
+              <h1 style="font-family:'Space Grotesk';font-weight:700;font-size:26px;letter-spacing:-0.6px;margin:0 0 5px;line-height:1.1;">Working with {{ wsMentor.name }}</h1>
+              <div style="font-size:13.5px;color:#B7CcBE;">{{ wsMentor.title }} · {{ wsMentor.institute }} · {{ wsMentor.tz }}</div>
+              <div style="margin-top:9px;font-size:12px;color:#8FB89C;">{{ wsSinceLine }} · {{ wsLengthLine }}</div>
+            </div>
+            <div style="display:flex;gap:9px;flex:none;flex-wrap:wrap;">
+              <button onClick="{{ wsShareFile }}" style="background:transparent;color:#F4F2E9;border:1px solid #2c5340;border-radius:11px;padding:10px 16px;font-size:13.5px;font-weight:700;cursor:pointer;">+ Share a file</button>
+              <button onClick="{{ wsViewMentor }}" style="background:#CDEB6B;color:#11281D;border:none;border-radius:11px;padding:10px 16px;font-size:13.5px;font-weight:700;cursor:pointer;">Mentor profile →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- WRAP CTA — only when complete + not yet sent review -->
+        <sc-if value="{{ wsShowWrapCta }}" hint-placeholder-val="{{ false }}">
+          <div style="background:linear-gradient(135deg,#FDF7E8,#F4E9D4);border:1px solid #EAD6AE;border-radius:16px;padding:16px 22px;margin-bottom:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+            <div style="width:42px;height:42px;border-radius:12px;background:#1C6B4A;color:#CDEB6B;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:18px;flex:none;">✦</div>
+            <div style="flex:1;min-width:240px;">
+              <div style="font-family:'Space Grotesk';font-weight:700;font-size:16px;letter-spacing:-0.3px;color:#15241C;">Help the next cohort — send your review to GSC</div>
+              <div style="font-size:13px;color:#5E4F30;margin-top:3px;">Two minutes. Rating goes to the program team, not Lena directly.</div>
+            </div>
+            <button onClick="{{ wsOpenReviewFinal }}" style="background:#1C6B4A;color:#fff;border:none;border-radius:11px;padding:11px 22px;font-size:13.5px;font-weight:700;cursor:pointer;">Send review →</button>
+          </div>
+        </sc-if>
+
+        <!-- BODY: messages inbox (main) + files w/ comments (rail) -->
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;">
+
+          <!-- CHANNEL — Slack/Discord-style -->
+          <div style="background:#FFFFFF;border:1px solid #E6E4D6;border-radius:16px;box-shadow:0 1px 2px rgba(20,40,30,0.03);display:flex;flex-direction:column;min-width:0;overflow:hidden;">
+
+            <!-- channel header -->
+            <div style="padding:14px 20px;border-bottom:1px solid #EFEDE2;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span style="font-family:'Space Grotesk';font-weight:700;font-size:18px;letter-spacing:-0.4px;color:#15241C;"><span style="color:#A9B3AA;font-weight:400;">#</span> {{ wsChannelHandle }}</span>
+                  <span style="display:inline-flex;align-items:center;gap:5px;background:#E4F0E8;color:#1C6B4A;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;font-family:'Space Grotesk';letter-spacing:0.3px;"><span style="width:6px;height:6px;border-radius:99px;background:#1C6B4A;"></span>ACTIVE</span>
+                </div>
+                <div style="font-size:12px;color:#8A968D;margin-top:2px;">{{ wsChannelTopic }}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;flex:none;">
+                <div style="display:flex;align-items:center;padding-left:6px;">
+                  <sc-for list="{{ channelMembers }}" as="mem" hint-placeholder-count="4">
+                    <div style="{{ mem.style }}">{{ mem.initials }}<sc-if value="{{ mem.isLena }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background-image:{{ mem.photoBg }};background-size:cover;background-position:center;"></div></sc-if></div>
+                  </sc-for>
+                  <span style="font-size:11.5px;color:#8A968D;margin-left:9px;font-weight:600;">4</span>
+                </div>
+                <button style="background:none;border:1px solid #E1DFD0;border-radius:9px;color:#5E6E64;font-size:12px;font-weight:600;padding:5px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">📌 {{ wsPinnedCount }}</button>
+                <button style="background:none;border:1px solid #E1DFD0;border-radius:9px;color:#5E6E64;font-size:13px;font-weight:700;padding:5px 9px;cursor:pointer;">⌕</button>
+              </div>
+            </div>
+
+            <!-- pinned banner -->
+            <div style="padding:9px 20px;background:#FBFAF4;border-bottom:1px solid #EFEDE2;display:flex;align-items:center;gap:10px;font-size:12px;color:#5E6E64;">
+              <span style="color:#9A5B12;font-size:13px;">📌</span>
+              <span style="font-weight:600;color:#15241C;">Engagement goals + cadence</span>
+              <span style="color:#A9B3AA;">— pinned by Lena · May 12</span>
+              <span style="margin-left:auto;color:#1C6B4A;font-weight:700;cursor:pointer;font-size:11.5px;">View all →</span>
+            </div>
+
+            <!-- message stream -->
+            <div style="padding:14px 0 4px;display:flex;flex-direction:column;max-height:680px;overflow-y:auto;">
+              <sc-for list="{{ wsMessages }}" as="m" hint-placeholder-count="9">
+
+                <sc-if value="{{ m.showDayDivider }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;align-items:center;gap:14px;padding:14px 20px 8px;">
+                    <div style="flex:1;height:1px;background:#EFEDE2;"></div>
+                    <span style="font-size:10.5px;font-weight:700;color:#8A968D;background:#FFFFFF;border:1px solid #EFEDE2;border-radius:999px;padding:3px 12px;font-family:'Space Grotesk';letter-spacing:0.5px;">{{ m.dayLabel }}</span>
+                    <div style="flex:1;height:1px;background:#EFEDE2;"></div>
+                  </div>
+                </sc-if>
+
+                <div style="display:flex;gap:12px;padding:4px 20px;border-radius:0;" style-hover="background:#FBFAF4;">
+
+                  <sc-if value="{{ m.showAvatar }}" hint-placeholder-val="{{ true }}">
+                    <div style="{{ m.avatarOuter }}">{{ m.initials }}<sc-if value="{{ m.showPhoto }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background-image:{{ m.photoBg }};background-size:cover;background-position:center;"></div></sc-if></div>
+                  </sc-if>
+                  <sc-if value="{{ m.continued }}" hint-placeholder-val="{{ false }}">
+                    <div style="width:36px;flex:none;font-size:10px;color:#C4C0AE;text-align:right;padding-top:4px;font-variant-numeric:tabular-nums;">{{ m.when }}</div>
+                  </sc-if>
+
+                  <div style="flex:1;min-width:0;">
+                    <sc-if value="{{ m.showAvatar }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+                        <span style="font-family:'Space Grotesk';font-weight:700;font-size:14.5px;color:#15241C;letter-spacing:-0.2px;">{{ m.name }}</span>
+                        <span style="font-size:11.5px;color:#A9B3AA;">{{ m.longWhen }}</span>
+                      </div>
+                    </sc-if>
+                    <p style="margin:2px 0 0;font-size:14px;line-height:1.55;color:#3c4a42;">{{ m.text }}</p>
+
+                    <sc-if value="{{ m.hasFile }}" hint-placeholder-val="{{ false }}">
+                      <button onClick="{{ m.onOpenFile }}" style="margin-top:8px;display:inline-flex;align-items:center;gap:9px;background:#FBFAF4;border:1px solid #EFEDE2;color:#15241C;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:600;cursor:pointer;text-align:left;">
+                        <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:#EDE7F0;color:#6B5B8A;font-size:12px;flex:none;">▦</span>
+                        <span>{{ m.fileTitle }}</span>
+                        <span style="font-size:11.5px;color:#8A968D;font-weight:600;margin-left:4px;">Open & comment →</span>
+                      </button>
+                    </sc-if>
+
+                    <sc-if value="{{ m.hasReactions }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;">
+                        <sc-for list="{{ m.reactions }}" as="r" hint-placeholder-count="2">
+                          <span style="display:inline-flex;align-items:center;gap:5px;background:#EEF0E6;border:1px solid #DCE3D1;color:#15241C;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;">{{ r.e }}<span style="color:#5E6E64;">{{ r.n }}</span></span>
+                        </sc-for>
+                        <span style="display:inline-flex;align-items:center;gap:4px;background:transparent;border:1px solid #E1DFD0;color:#A9B3AA;border-radius:99px;padding:2px 8px;font-size:13px;font-weight:600;cursor:pointer;line-height:1;">＋</span>
+                      </div>
+                    </sc-if>
+
+                    <sc-if value="{{ m.hasThread }}" hint-placeholder-val="{{ false }}">
+                      <button onClick="{{ m.onOpenThread }}" style="margin-top:8px;display:inline-flex;align-items:center;gap:9px;background:#F3F7F4;border:1px solid #DCE8DF;border-radius:8px;padding:6px 11px;cursor:pointer;font-size:12.5px;font-family:'Space Grotesk';">
+                        <span style="display:flex;gap:0;align-items:center;">
+                          <span style="position:relative;width:18px;height:18px;border-radius:5px;background:#1C6B4A;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#CDEB6B;font-weight:700;font-size:8px;border:1.5px solid #fff;">{{ wsMentor.initials }}<div style="position:absolute;inset:0;background-image:{{ wsMentor.photoBg }};background-size:cover;background-position:center;"></div></span>
+                          <span style="width:18px;height:18px;border-radius:5px;background:#7C5CBF;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:8px;border:1.5px solid #fff;margin-left:-4px;">AS</span>
+                        </span>
+                        <span style="color:#1C6B4A;font-weight:700;">{{ m.threadLabel }}</span>
+                        <span style="color:#8A968D;font-weight:500;">·</span>
+                        <span style="color:#8A968D;font-weight:500;">{{ m.threadLastInfo }}</span>
+                        <span style="color:#1C6B4A;font-weight:700;margin-left:auto;">View thread</span>
+                      </button>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="height:6px;"></div>
+            </div>
+
+            <!-- composer -->
+            <div style="border-top:1px solid #EFEDE2;padding:12px 18px 14px;background:#FBFAF4;">
+              <div style="display:flex;align-items:center;gap:3px;margin-bottom:8px;padding:0 2px;">
+                <button style="background:none;border:none;color:#8A968D;font-size:13px;font-weight:700;padding:4px 7px;border-radius:6px;cursor:pointer;font-family:'Space Grotesk';" title="Bold"><b>B</b></button>
+                <button style="background:none;border:none;color:#8A968D;font-size:13px;font-weight:500;padding:4px 7px;border-radius:6px;cursor:pointer;font-style:italic;font-family:'Space Grotesk';" title="Italic">I</button>
+                <button style="background:none;border:none;color:#8A968D;font-size:13px;padding:4px 7px;border-radius:6px;cursor:pointer;text-decoration:line-through;" title="Strike">S</button>
+                <span style="width:1px;height:14px;background:#E1DFD0;margin:0 4px;"></span>
+                <button style="background:none;border:none;color:#8A968D;font-size:13px;padding:4px 7px;border-radius:6px;cursor:pointer;" title="Link">⌁</button>
+                <button style="background:none;border:none;color:#8A968D;font-size:13px;padding:4px 7px;border-radius:6px;cursor:pointer;" title="Code">{ }</button>
+                <button style="background:none;border:none;color:#8A968D;font-size:13px;padding:4px 7px;border-radius:6px;cursor:pointer;" title="List">≡</button>
+                <span style="width:1px;height:14px;background:#E1DFD0;margin:0 4px;"></span>
+                <button style="background:none;border:none;color:#8A968D;font-size:13px;padding:4px 7px;border-radius:6px;cursor:pointer;" title="Mention">@</button>
+                <button style="background:none;border:none;color:#8A968D;font-size:13px;padding:4px 7px;border-radius:6px;cursor:pointer;" title="Emoji">☺</button>
+                <button style="background:none;border:none;color:#8A968D;font-size:14px;padding:4px 7px;border-radius:6px;cursor:pointer;" title="Attach a file">📎</button>
+              </div>
+              <div style="display:flex;gap:8px;align-items:flex-end;background:#FFFFFF;border:1px solid #E1DFD0;border-radius:12px;padding:8px 10px;">
+                <textarea value="{{ wsMsgDraft }}" onChange="{{ wsSetDraft }}" rows="2" placeholder="Message #{{ wsChannelHandle }}" style="flex:1;padding:6px 4px;border:none;font-size:13.5px;background:transparent;outline:none;line-height:1.5;min-width:0;font-family:inherit;color:#15241C;"></textarea>
+                <button onClick="{{ wsSendMsg }}" style="background:#1C6B4A;color:#fff;border:none;border-radius:9px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;flex:none;">↵ Send</button>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:7px;font-size:11px;color:#A9B3AA;">
+                <span>Press <b style="color:#5E6E64;">⏎</b> to send, <b style="color:#5E6E64;">⇧⏎</b> for newline · <b style="color:#5E6E64;">/</b> for shortcuts</span>
+                <span>4 members can see this channel</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT RAIL: CALLS · FILES · FEEDBACK -->
+          <div style="display:flex;flex-direction:column;gap:14px;">
+
+            <!-- CALLS -->
+            <div style="background:#FFFFFF;border:1px solid #E6E4D6;border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(20,40,30,0.03);">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                <h3 style="font-family:'Space Grotesk';font-weight:700;font-size:14px;letter-spacing:-0.1px;margin:0;">Calls with {{ wsMentor.firstName }}</h3>
+                <button onClick="{{ wsOpenSchedule }}" style="background:none;border:none;color:#1C6B4A;font-size:12px;font-weight:700;cursor:pointer;">+ Book</button>
+              </div>
+
+              <sc-if value="{{ wsCallsShowNext }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;align-items:flex-start;gap:12px;padding:12px;background:#FBFAF4;border:1px solid #EFEDE2;border-radius:12px;margin-bottom:14px;">
+                  <div style="display:flex;flex-direction:column;align-items:center;flex:none;background:#FFFFFF;border:1px solid #EFEDE2;border-radius:9px;padding:6px 9px;min-width:50px;">
+                    <span style="font-size:9.5px;font-weight:700;letter-spacing:0.9px;color:#9A5B12;font-family:'Space Grotesk';">{{ wsCallsNext.monthYr }}</span>
+                    <span style="font-family:'Space Grotesk';font-weight:700;font-size:22px;line-height:1;letter-spacing:-0.8px;color:#15241C;margin:2px 0;">{{ wsCallsNext.dayN }}</span>
+                    <span style="font-size:10px;color:#8A968D;">{{ wsCallsNext.weekday }}</span>
+                  </div>
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;color:#1C6B4A;font-family:'Space Grotesk';">NEXT · {{ wsCallsNext.countdown }}</div>
+                    <div style="font-family:'Space Grotesk';font-weight:700;font-size:14px;color:#15241C;letter-spacing:-0.2px;margin-top:3px;line-height:1.2;">{{ wsCallsNext.title }}</div>
+                    <div style="font-size:11.5px;color:#5E6E64;margin-top:3px;line-height:1.4;">{{ wsCallsNext.time }} · {{ wsCallsNext.dur }}</div>
+                    <div style="display:flex;gap:6px;margin-top:8px;">
+                      <button style="background:#1C6B4A;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;">Join</button>
+                      <button onClick="{{ wsOpenSchedule }}" style="background:#FFFFFF;border:1px solid #E1DFD0;color:#5E6E64;border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer;">Reschedule</button>
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ wsCallsShowEmptyFresh }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#F4E9D4;border:1px dashed #EAD6AE;border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:11px;">
+                  <span style="font-size:18px;line-height:1;">📞</span>
+                  <div style="flex:1;font-size:12.5px;line-height:1.4;color:#5E4F30;">Schedule your kickoff call to get started.</div>
+                  <button onClick="{{ wsOpenSchedule }}" style="background:#1C6B4A;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;flex:none;">Schedule</button>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ wsCallsShowAvail }}" hint-placeholder-val="{{ true }}">
+                <div style="margin-bottom:14px;">
+                  <div style="font-size:10.5px;font-weight:700;letter-spacing:0.9px;color:#8A968D;font-family:'Space Grotesk';margin-bottom:7px;">{{ wsCallsAvailabilityLabel }}</div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <sc-for list="{{ wsCallsAvailability }}" as="slot" hint-placeholder-count="3">
+                      <button onClick="{{ slot.onPick }}" style="background:#EEF4EF;border:1px solid #DCE8DF;color:#1C6B4A;border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:'Space Grotesk';">{{ slot.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ wsCallsShowPast }}" hint-placeholder-val="{{ true }}">
+                <div style="border-top:1px solid #EFEDE2;padding-top:13px;">
+                  <div style="font-size:10.5px;font-weight:700;letter-spacing:0.9px;color:#8A968D;font-family:'Space Grotesk';margin-bottom:9px;">{{ wsCallsPastLabel }} · transcripts</div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <sc-for list="{{ wsCallsPast }}" as="c" hint-placeholder-count="3">
+                      <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;">
+                        <div style="{{ c.iconStyle }}">{{ c.icon }}</div>
+                        <div style="flex:1;min-width:0;">
+                          <div style="font-weight:600;color:#15241C;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ c.title }}</div>
+                          <div style="font-size:11px;color:#A9B3AA;margin-top:1px;">{{ c.date }} · {{ c.dur }}</div>
+                        </div>
+                        <button title="Download transcript" style="background:#FBFAF4;border:1px solid #EFEDE2;color:#1C6B4A;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;flex:none;font-family:'Space Grotesk';">⬇ Transcript</button>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+
+            <!-- FILES -->
+            <div style="background:#FFFFFF;border:1px solid #E6E4D6;border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(20,40,30,0.03);">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;">
+                <h3 style="font-family:'Space Grotesk';font-weight:700;font-size:14px;letter-spacing:-0.1px;margin:0;">Shared files</h3>
+                <span style="font-size:11.5px;color:#8A968D;">{{ wsFileCount }} · click for comments</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <sc-for list="{{ wsFiles }}" as="f" hint-placeholder-count="5">
+                  <div onClick="{{ f.onOpen }}" style="display:flex;gap:11px;padding:11px;border:1px solid #EFEDE2;border-radius:12px;cursor:pointer;background:#FBFAF4;" style-hover="border-color:#D7D5C6;background:#FFFFFF;">
+                    <div style="{{ f.iconStyle }}">{{ f.iconChar }}</div>
+                    <div style="flex:1;min-width:0;">
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <span style="font-family:'Space Grotesk';font-weight:600;font-size:13px;color:#15241C;letter-spacing:-0.1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;">{{ f.title }}</span>
+                        <span style="font-size:10.5px;font-weight:700;color:#8A968D;font-family:'Space Grotesk';letter-spacing:0.5px;background:#F2F0E6;border-radius:4px;padding:1px 6px;flex:none;">{{ f.kindLabel }}</span>
+                      </div>
+                      <div style="font-size:11.5px;color:#1C6B4A;font-weight:700;margin-top:4px;">{{ f.commentLabel }}</div>
+                      <p style="margin:4px 0 0;font-size:12px;line-height:1.45;color:#5E6E64;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">{{ f.lastSnippet }}</p>
+                      <div style="font-size:11px;color:#A9B3AA;margin-top:4px;">{{ f.lastBy }}</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+              <button onClick="{{ wsShareFile }}" style="margin-top:12px;width:100%;background:none;border:1px dashed #C9C6B6;color:#5E6E64;border-radius:11px;padding:10px;font-size:12.5px;font-weight:600;cursor:pointer;">+ Share a file with {{ wsMentor.firstName }}</button>
+            </div>
+            <!-- PERSISTENT GSC FEEDBACK -->
+            <div style="background:#FFFFFF;border:1px solid #E6E4D6;border-radius:14px;padding:14px 16px;">
+              <div style="display:flex;align-items:flex-start;gap:11px;margin-bottom:10px;">
+                <span style="width:30px;height:30px;border-radius:9px;background:#EDE7F0;color:#6B5B8A;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none;font-family:'Space Grotesk';font-weight:700;">☎</span>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-family:'Space Grotesk';font-weight:700;font-size:13.5px;color:#15241C;letter-spacing:-0.2px;line-height:1.2;">How's the program going?</div>
+                  <div style="font-size:12px;color:#5E6E64;margin-top:3px;line-height:1.4;">Tell the GSC team anything — anytime. Anonymous to Lena.</div>
+                </div>
+              </div>
+              <button onClick="{{ wsOpenFeedback }}" style="width:100%;background:#11281D;color:#CDEB6B;border:none;border-radius:10px;padding:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:'Space Grotesk';">Share feedback with GSC →</button>
+            </div>
+            <div style="font-size:11px;color:#A9B3AA;line-height:1.45;padding:0 4px;">🔒 Conversations and files stay private between your team, your mentor, and GSC coordinators.</div>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
     <!-- ============ MENTEE ONBOARDING ============ -->
     <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ false }}">
     <div style="padding:34px 0 70px;display:flex;justify-content:center;">
@@ -520,7 +813,7 @@
               </div>
             </div>
             <div style="display:flex;gap:10px;justify-content:center;">
-              <button onClick="{{ connClose }}" style="background:#1C6B4A;color:#fff;border:none;border-radius:10px;padding:11px 22px;font-size:13.5px;font-weight:700;cursor:pointer;">Open conversation</button>
+              <button onClick="{{ connGoWorkspace }}" style="background:#1C6B4A;color:#fff;border:none;border-radius:10px;padding:11px 22px;font-size:13.5px;font-weight:700;cursor:pointer;">Open workspace →</button>
             </div>
           </div>
         </sc-if>
@@ -591,6 +884,247 @@
   </div>
   </sc-if>
 
+  <!-- ============ FILE + COMMENTS SLIDE-OVER ============ -->
+  <sc-if value="{{ wsFileOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ wsCloseFile }}" style="position:fixed;inset:0;z-index:80;background:rgba(17,40,29,0.5);backdrop-filter:blur(3px);display:flex;justify-content:flex-end;">
+    <div style="width:100%;max-width:640px;background:#F4F2E9;height:100vh;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,0.25);">
+      <!-- header -->
+      <div style="background:#FFFFFF;border-bottom:1px solid #EFEDE2;padding:18px 24px;display:flex;align-items:center;gap:14px;flex:none;">
+        <div style="{{ wsSelFile.iconStyle }}">{{ wsSelFile.iconChar }}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2 style="font-family:'Space Grotesk';font-weight:700;font-size:18px;letter-spacing:-0.4px;margin:0;line-height:1.2;">{{ wsSelFile.title }}</h2>
+            <span style="font-size:10.5px;font-weight:700;color:#8A968D;font-family:'Space Grotesk';letter-spacing:0.5px;background:#F2F0E6;border-radius:4px;padding:1px 6px;">{{ wsSelFile.kindLabel }}</span>
+          </div>
+          <div style="font-size:12px;color:#8A968D;margin-top:3px;">{{ wsSelFile.headerSub }}</div>
+        </div>
+        <button onClick="{{ wsCloseFile }}" style="background:#F2F0E6;border:none;width:34px;height:34px;border-radius:10px;font-size:17px;color:#5E6E64;cursor:pointer;flex:none;">×</button>
+      </div>
+
+      <!-- scrollable body -->
+      <div style="flex:1;overflow:auto;padding:22px 24px;display:flex;flex-direction:column;gap:18px;">
+        <!-- file preview placeholder -->
+        <div style="background:{{ wsSelFile.previewBg }};border:1px solid #E6E4D6;border-radius:14px;padding:22px;display:flex;align-items:center;gap:14px;">
+          <div style="width:50px;height:60px;border-radius:6px;background:#FFFFFF;border:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center;font-size:22px;color:{{ wsSelFile.previewFg }};flex:none;">{{ wsSelFile.iconChar }}</div>
+          <div style="flex:1;">
+            <div style="font-family:'Space Grotesk';font-weight:600;font-size:14px;color:#15241C;">{{ wsSelFile.title }}</div>
+            <div style="font-size:12px;color:#5E6E64;margin-top:3px;">Open in editor to leave anchored comments on specific sections.</div>
+          </div>
+          <button style="background:#11281D;color:#F4F2E9;border:none;border-radius:10px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Open editor →</button>
+        </div>
+
+        <!-- comments -->
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.9px;color:#8A968D;font-family:'Space Grotesk';margin-bottom:12px;">COMMENTS</div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <sc-for list="{{ wsSelFile.comments }}" as="c" hint-placeholder-count="4">
+              <div style="background:#FFFFFF;border:1px solid #E6E4D6;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;">
+                <div style="{{ c.avatarStyle }}">{{ c.initials }}<sc-if value="{{ c.showPhoto }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background-image:{{ c.photoBg }};background-size:cover;background-position:center;"></div></sc-if></div>
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+                    <span style="font-family:'Space Grotesk';font-weight:700;font-size:13.5px;color:#15241C;letter-spacing:-0.2px;">{{ c.name }}</span>
+                    <span style="font-size:11px;color:#A9B3AA;">{{ c.ts }}</span>
+                    <sc-if value="{{ c.showAnchor }}" hint-placeholder-val="{{ false }}">
+                      <span style="margin-left:auto;font-size:10.5px;font-weight:700;color:#6B5B8A;background:#EDE7F0;border-radius:5px;padding:2px 7px;font-family:Space Grotesk;letter-spacing:0.3px;">↳ {{ c.anchor }}</span>
+                    </sc-if>
+                  </div>
+                  <p style="margin:6px 0 0;font-size:13.5px;line-height:1.55;color:#3c4a42;">{{ c.text }}</p>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <!-- composer -->
+      <div style="background:#FFFFFF;border-top:1px solid #EFEDE2;padding:14px 18px;flex:none;">
+        <div style="display:flex;gap:8px;align-items:flex-end;">
+          <textarea value="{{ wsFileCommentDraft }}" onChange="{{ wsSetFileComment }}" rows="2" placeholder="Add a comment on this file…" style="flex:1;padding:10px 12px;border:1px solid #E1DFD0;border-radius:11px;font-size:13.5px;background:#FBFAF4;outline:none;line-height:1.5;min-width:0;"></textarea>
+          <button onClick="{{ wsAddFileComment }}" style="background:#1C6B4A;color:#fff;border:none;border-radius:10px;padding:11px 16px;font-size:13px;font-weight:700;cursor:pointer;">Comment</button>
+        </div>
+        <div style="font-size:11px;color:#A9B3AA;margin-top:7px;">{{ wsMentor.firstName }} and your full team see comments on this file.</div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ THREAD SLIDE-OVER ============ -->
+  <sc-if value="{{ wsThreadOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ wsCloseThread }}" style="position:fixed;inset:0;z-index:80;background:rgba(17,40,29,0.5);backdrop-filter:blur(3px);display:flex;justify-content:flex-end;">
+    <div style="width:100%;max-width:520px;background:#FFFFFF;height:100vh;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,0.25);">
+      <!-- header -->
+      <div style="border-bottom:1px solid #EFEDE2;padding:16px 22px;display:flex;align-items:center;gap:12px;flex:none;">
+        <div style="flex:1;min-width:0;">
+          <div style="font-family:'Space Grotesk';font-weight:700;font-size:16px;letter-spacing:-0.3px;color:#15241C;">Thread</div>
+          <div style="font-size:12px;color:#8A968D;margin-top:1px;"><span style="color:#A9B3AA;">#</span> {{ wsChannelHandle }} · {{ wsSelThread.replyCountLabel }}</div>
+        </div>
+        <button onClick="{{ wsCloseThread }}" style="background:#F2F0E6;border:none;width:32px;height:32px;border-radius:9px;font-size:16px;color:#5E6E64;cursor:pointer;flex:none;">×</button>
+      </div>
+
+      <!-- scrollable body -->
+      <div style="flex:1;overflow:auto;padding:18px 22px;display:flex;flex-direction:column;gap:18px;">
+        <!-- parent message -->
+        <div style="display:flex;gap:11px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid #EFEDE2;">
+          <div style="{{ wsSelThread.parentAvatar }}">{{ wsSelThread.parentInitials }}<sc-if value="{{ wsSelThread.parentShowPhoto }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background-image:{{ wsSelThread.parentPhotoBg }};background-size:cover;background-position:center;"></div></sc-if></div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+              <span style="font-family:'Space Grotesk';font-weight:700;font-size:13.5px;color:#15241C;letter-spacing:-0.2px;">{{ wsSelThread.parentName }}</span>
+              <span style="font-size:11.5px;color:#A9B3AA;">{{ wsSelThread.parentWhen }}</span>
+            </div>
+            <p style="margin:3px 0 0;font-size:13.5px;line-height:1.55;color:#3c4a42;">{{ wsSelThread.parentText }}</p>
+            <sc-if value="{{ wsSelThread.parentHasFile }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:8px;display:inline-flex;align-items:center;gap:8px;background:#FBFAF4;border:1px solid #EFEDE2;color:#15241C;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:600;">
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:#EDE7F0;color:#6B5B8A;font-size:11px;">▦</span>
+                <span>{{ wsSelThread.parentFileTitle }}</span>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+
+        <!-- divider with reply count -->
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:11px;font-weight:700;color:#8A968D;font-family:'Space Grotesk';letter-spacing:0.5px;">{{ wsSelThread.replyCountLabel }}</span>
+          <div style="flex:1;height:1px;background:#EFEDE2;"></div>
+        </div>
+
+        <!-- replies -->
+        <sc-for list="{{ wsSelThread.replies }}" as="r" hint-placeholder-count="3">
+          <div style="display:flex;gap:11px;align-items:flex-start;">
+            <div style="{{ r.avatarStyle }}">{{ r.initials }}<sc-if value="{{ r.showPhoto }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background-image:{{ r.photoBg }};background-size:cover;background-position:center;"></div></sc-if></div>
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+                <span style="font-family:'Space Grotesk';font-weight:700;font-size:13.5px;color:#15241C;letter-spacing:-0.2px;">{{ r.name }}</span>
+                <span style="font-size:11.5px;color:#A9B3AA;">{{ r.when }}</span>
+              </div>
+              <p style="margin:3px 0 0;font-size:13.5px;line-height:1.55;color:#3c4a42;">{{ r.text }}</p>
+              <sc-if value="{{ r.hasReactions }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;">
+                  <sc-for list="{{ r.reactions }}" as="rr" hint-placeholder-count="1">
+                    <span style="display:inline-flex;align-items:center;gap:5px;background:#EEF0E6;border:1px solid #DCE3D1;color:#15241C;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;">{{ rr.e }}<span style="color:#5E6E64;">{{ rr.n }}</span></span>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- thread composer -->
+      <div style="border-top:1px solid #EFEDE2;padding:12px 18px 14px;background:#FBFAF4;flex:none;">
+        <div style="display:flex;gap:8px;align-items:flex-end;background:#FFFFFF;border:1px solid #E1DFD0;border-radius:12px;padding:8px 10px;">
+          <textarea value="{{ wsThreadDraft }}" onChange="{{ wsSetThreadDraft }}" rows="2" placeholder="Reply in thread…" style="flex:1;padding:6px 4px;border:none;font-size:13.5px;background:transparent;outline:none;line-height:1.5;min-width:0;font-family:inherit;color:#15241C;"></textarea>
+          <button onClick="{{ wsSendThreadReply }}" style="background:#1C6B4A;color:#fff;border:none;border-radius:9px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;flex:none;">↵ Reply</button>
+        </div>
+        <div style="font-size:11px;color:#A9B3AA;margin-top:7px;">Replies stay inside this thread.</div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ REVIEW TO GSC MODAL (midpoint + final) ============ -->
+  <sc-if value="{{ wsReviewOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ wsCloseReview }}" style="position:fixed;inset:0;z-index:80;background:rgba(17,40,29,0.5);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:48px 20px;overflow:auto;">
+    <div style="width:100%;max-width:540px;background:#F4F2E9;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.3);">
+      <div style="background:#FFFFFF;padding:20px 24px;border-bottom:1px solid #EFEDE2;display:flex;align-items:center;gap:14px;">
+        <div style="width:42px;height:42px;border-radius:11px;background:#11281D;color:#CDEB6B;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:18px;flex:none;">✦</div>
+        <div style="flex:1;">
+          <div style="font-family:'Space Grotesk';font-weight:700;font-size:16px;letter-spacing:-0.3px;">{{ wsReviewTitle }}</div>
+          <div style="font-size:12.5px;color:#5E6E64;">For the GSC program team · not shared with Lena</div>
+        </div>
+        <button onClick="{{ wsCloseReview }}" style="background:#F2F0E6;border:none;width:32px;height:32px;border-radius:9px;font-size:16px;color:#5E6E64;cursor:pointer;flex:none;">×</button>
+      </div>
+      <div style="padding:22px 24px;display:flex;flex-direction:column;gap:20px;">
+        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#5E6E64;">{{ wsReviewIntro }}</p>
+
+        <div>
+          <label style="font-size:12px;font-weight:700;letter-spacing:0.8px;color:#8A968D;font-family:'Space Grotesk';display:block;margin-bottom:9px;">HOW IS IT GOING OVERALL?</label>
+          <div style="display:flex;gap:2px;align-items:center;">
+            <sc-for list="{{ wsReviewStars }}" as="s" hint-placeholder-count="5">
+              <button onClick="{{ s.onPick }}" style="{{ s.style }}">★</button>
+            </sc-for>
+            <span style="margin-left:10px;font-size:12px;color:#A9B3AA;">Honest reads help us match the next cohort better.</span>
+          </div>
+        </div>
+
+        <div>
+          <label style="font-size:12px;font-weight:700;letter-spacing:0.8px;color:#8A968D;font-family:'Space Grotesk';display:block;margin-bottom:9px;">WOULD YOU RECOMMEND LENA TO ANOTHER TEAM?</label>
+          <div style="display:flex;gap:10px;">
+            <button onClick="{{ wsRecYes }}" style="{{ wsRecYesStyle }}">Yes</button>
+            <button onClick="{{ wsRecNo }}" style="{{ wsRecNoStyle }}">Not for our context</button>
+          </div>
+        </div>
+
+        <div>
+          <label style="font-size:12px;font-weight:700;letter-spacing:0.8px;color:#8A968D;font-family:'Space Grotesk';display:block;margin-bottom:7px;">WHAT'S WORKING?</label>
+          <textarea value="{{ wsReviewWorked }}" onChange="{{ wsSetWorked }}" rows="2" placeholder="A specific moment, a piece of feedback, a habit…" style="width:100%;padding:11px 13px;border:1px solid #E1DFD0;border-radius:11px;font-size:14px;background:#FFFFFF;outline:none;line-height:1.55;"></textarea>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:700;letter-spacing:0.8px;color:#8A968D;font-family:'Space Grotesk';display:block;margin-bottom:7px;">ANYTHING THE GSC TEAM SHOULD KNOW?</label>
+          <textarea value="{{ wsReviewImprove }}" onChange="{{ wsSetImprove }}" rows="2" placeholder="Mismatch, blockers, needs we didn't anticipate — anonymous to Lena." style="width:100%;padding:11px 13px;border:1px solid #E1DFD0;border-radius:11px;font-size:14px;background:#FFFFFF;outline:none;line-height:1.55;"></textarea>
+        </div>
+
+        <div style="background:#EEF4EF;border:1px solid #DCE8DF;border-radius:11px;padding:11px 14px;font-size:12.5px;color:#2f6b4c;display:flex;gap:9px;align-items:flex-start;">
+          <span>🔒</span><span>Rating and text go to the GSC team only. We may share an aggregated rating with Lena at end of season — never your individual comments.</span>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:2px;">
+          <button onClick="{{ wsCloseReview }}" style="flex:1;background:#F2F0E6;color:#5E6E64;border:none;border-radius:11px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;">Cancel</button>
+          <button onClick="{{ wsSubmitReview }}" style="flex:2;background:#1C6B4A;color:#fff;border:none;border-radius:11px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;">{{ wsReviewSubmitLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ SCHEDULE SESSION MODAL ============ -->
+  <sc-if value="{{ wsScheduleOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ wsCloseSchedule }}" style="position:fixed;inset:0;z-index:80;background:rgba(17,40,29,0.5);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:64px 20px;overflow:auto;">
+    <div style="width:100%;max-width:520px;background:#F4F2E9;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.3);">
+      <div style="background:#FFFFFF;padding:20px 24px;border-bottom:1px solid #EFEDE2;display:flex;align-items:center;gap:14px;">
+        <div style="position:relative;width:42px;height:42px;border-radius:11px;background:#1C6B4A;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;color:#CDEB6B;font-weight:700;font-family:'Space Grotesk';font-size:13px;">{{ wsMentor.initials }}<div style="position:absolute;inset:0;background-image:{{ wsMentor.photoBg }};background-size:cover;background-position:center;"></div></div>
+        <div style="flex:1;">
+          <div style="font-family:'Space Grotesk';font-weight:600;font-size:16px;letter-spacing:-0.3px;">Schedule a session</div>
+          <div style="font-size:12.5px;color:#5E6E64;">with {{ wsMentor.name }} · 60 min · video</div>
+        </div>
+        <button onClick="{{ wsCloseSchedule }}" style="background:#F2F0E6;border:none;width:32px;height:32px;border-radius:9px;font-size:16px;color:#5E6E64;cursor:pointer;flex:none;">×</button>
+      </div>
+      <div style="padding:22px 24px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:0.9px;color:#8A968D;font-family:'Space Grotesk';margin-bottom:10px;">SUGGESTED SLOTS · BOTH TIMEZONES</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <sc-for list="{{ wsScheduleSlots }}" as="s" hint-placeholder-count="3">
+            <label onClick="{{ s.onPick }}" style="{{ s.rowStyle }}">
+              <span style="{{ s.radioStyle }}"></span>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span style="font-family:'Space Grotesk';font-weight:700;font-size:14.5px;color:#15241C;letter-spacing:-0.2px;">{{ s.day }} {{ s.date }}</span>
+                  <span style="font-size:11.5px;color:#A9B3AA;">·</span>
+                  <span style="font-size:12.5px;color:#5E6E64;">{{ s.dur }}</span>
+                  <sc-if value="{{ s.preferred }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:10px;font-weight:700;letter-spacing:0.5px;color:#1C6B4A;background:#E4F0E8;border-radius:5px;padding:2px 6px;font-family:Space Grotesk;">MENTOR PREFERS</span>
+                  </sc-if>
+                </div>
+                <div style="font-size:12.5px;color:#5E6E64;margin-top:3px;">
+                  <span style="color:#15241C;font-weight:600;">{{ s.timeLocal }}</span>
+                  <span style="margin:0 6px;color:#A9B3AA;">·</span>
+                  <span>{{ s.timeMentor }} for Lena</span>
+                </div>
+              </div>
+            </label>
+          </sc-for>
+        </div>
+        <button style="margin-top:14px;background:none;border:1px dashed #C9C6B6;color:#5E6E64;border-radius:11px;padding:11px;width:100%;font-size:13px;font-weight:600;cursor:pointer;">+ Suggest a different time</button>
+        <div style="margin-top:18px;background:#EEF4EF;border:1px solid #DCE8DF;border-radius:11px;padding:11px 14px;font-size:12.5px;color:#2f6b4c;display:flex;gap:9px;align-items:flex-start;">
+          <span>ⓘ</span><span>{{ wsMentor.firstName }} sees your selection and confirms with one click. You'll both get a calendar invite.</span>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:18px;">
+          <button onClick="{{ wsCloseSchedule }}" style="flex:1;background:#F2F0E6;color:#5E6E64;border:none;border-radius:11px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;">Cancel</button>
+          <button onClick="{{ wsConfirmSchedule }}" style="flex:2;background:#1C6B4A;color:#fff;border:none;border-radius:11px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;">Send slot for confirmation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1320,&quot;height&quot;:900},&quot;showMatchScores&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Comfortable&quot;,&quot;options&quot;:[&quot;Comfortable&quot;,&quot;Compact&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
@@ -610,7 +1144,12 @@ class Component extends DCLogic {
       profileId: 'lenavoss',
       onbStep: 1,
       onb: { type:'team', title:'Team Solaris', theme:'Sustainable Energy', oneLiner:'Affordable solar microgrids that bring reliable power to off-grid villages in rural India.', needs:['Prototyping','Go-to-market','Fundraising'], regions:['Asia'], languages:['English','Hindi'], freeText:'' },
-      conn: { open:false, mentorId:null, status:'compose', msg:"Hi — we're Team Solaris, building solar microgrids for rural India. We have a working pilot and would love your guidance moving toward a fundable go-to-market. Would you be open to a short intro call?" }
+      conn: { open:false, mentorId:null, status:'compose', msg:"Hi — we're Team Solaris, building solar microgrids for rural India. We have a working pilot and would love your guidance moving toward a fundable go-to-market. Would you be open to a short intro call?" },
+      ws: { scenario:'mid', msgDraft:'', scheduleOpen:false, scheduleSlot:'b', reflection:'',
+            fileOpen:false, fileId:'f3', fileCommentDraft:'',
+            threadOpen:false, threadId:'t3', threadDraft:'',
+            reviewOpen:false, reviewMode:'final', reviewRating:0, reviewRecommend:null, reviewWorked:'', reviewImprove:'', reviewShare:true,
+            reviewSent:false, kickoffScheduled:false }
     };
     this.allMentors = this.buildMentors();
     this.recIds = ['lenavoss','richardhartung','jayprakashthakur','prithachatterjee','edwardsanders'];
@@ -669,6 +1208,49 @@ class Component extends DCLogic {
         capPct: pct,
         officeHours: m.status==='paused' ? 'Not taking new mentees right now.' : (m.status==='full' ? 'At capacity this season.' : 'Office hours: by request · '+m.tz)
       });
+    });
+  }
+
+  // ---- workspace data ----
+  buildSessions(scen){
+    const all = [
+      {n:1, title:'Kickoff & goals', monthYr:'May', dayN:'12', weekday:'Mon', dateLine:'Mon May 12 · 60 min',
+        summary:"Met the team and Lena. Aligned on engagement goals, mapped current pilot results across two villages, and agreed on a bi-weekly cadence.",
+        notes:"Energy was high — the team came prepared. Lena emphasized that the strongest founders are obsessed with the customer, not the technology. We grounded our 12 weeks around three things: prove the unit economics, find one credible channel partner, and build a fundable narrative for seed.",
+        actions:['Share BOM and microgrid topology','Refine target villages list to top 5','Draft fundraising one-pager'],
+        prep:['Brief intro to the team and project','Share pilot results to date','Bring your 3 most pressing questions for Lena']},
+      {n:2, title:'Pilot review & technical depth', monthYr:'May', dayN:'26', weekday:'Mon', dateLine:'Mon May 26 · 60 min',
+        summary:"Walked through six weeks of pilot data. Lena pushed hard on battery cycle assumptions and operational reliability — flagged a ~30% gap vs. our economic model.",
+        notes:"Best moment: realising our 8-year battery life assumption was wishful — Lena ran us through Lumera's real-world degradation curves. Painful but necessary. Action: redo the economics with 5-year cycle counts and stress-test pricing.",
+        actions:['Re-run economic model with realistic cycle counts','Add reliability SLA to deck','Pilot site interview with operator'],
+        prep:['Updated pilot dataset','Current battery + inverter spec sheets','Operator feedback (any form)']},
+      {n:3, title:'Go-to-market deep-dive', monthYr:'Jun', dayN:'9', weekday:'Mon', dateLine:'Mon Jun 9 · 60 min',
+        summary:"Mapped channel options — direct, distributor, and design-build-finance-operate. Decided to test a hybrid distributor + financing-partner play.",
+        notes:"Lena's hot take: 'Don't try to be a hardware company AND a finance company AND a service company in year one.' We're going to lean on a distributor for last-mile and partner with a microfinance org for end-customer financing.",
+        actions:['Outreach to 3 distributor candidates','Draft term sheet template for financing partners'],
+        prep:['Channel matrix from week 2','Pilot operator contract','Competitive landscape doc']},
+      {n:4, title:'Fundraising strategy', monthYr:'Jun', dayN:'30', weekday:'Tue', dateLine:'Tue Jun 30 · 4:00 PM IST · 12:30 PM CET · 60 min',
+        prep:['Bring updated pitch deck v3','Draft of 18-month financial plan','Question: bridge round vs seed timing?']},
+      {n:5, title:'Pitch rehearsal', monthYr:'Jul', dayN:'14', weekday:'Mon', dateLine:'Mon Jul 14 · 60 min',
+        summary:"Hard-mode mock pitch. Lena played a partner at a climate fund. We got cut off at minute three — opening was too technical.",
+        notes:"Rebuilt the opening four times. Final version: lead with the operator's quote, then the gap, then us. Lena reminded us: 'Investors fund stories, not slides.'",
+        actions:['Re-cut deck with new opening','Record a 3-min demo video','Build the investor FAQ doc'],
+        prep:['Final pitch deck','Demo recording (3 min)','List of 5 target funds']},
+      {n:6, title:'Wrap & next steps', monthYr:'Jul', dayN:'28', weekday:'Mon', dateLine:'Mon Jul 28 · 60 min',
+        summary:"Final session. Reviewed the 12 weeks, named what worked and what didn't, and Lena committed to opening 3 introductions to climate-tech funds in her network.",
+        notes:"Lena's parting note: 'You'll be tempted to keep iterating the deck forever. Don't. Send it. The next learning is in the conversations.' Felt like the right place to land.",
+        actions:['Send the deck this week to all 8 funds','Quarterly check-in with Lena','Add Lena to investor update list'],
+        prep:['Bring a list of open questions','Topics you want continuing input on','Honest reflection: what did this engagement change?']}
+    ];
+    let completedCount = 3, upcomingIdx = 3;
+    if(scen==='fresh'){ completedCount=0; upcomingIdx=0; }
+    else if(scen==='live'){ completedCount=3; upcomingIdx=3; }
+    else if(scen==='wrap'){ completedCount=6; upcomingIdx=-1; }
+    return all.map((s,i)=>{
+      let status = 'planned';
+      if(i<completedCount) status='completed';
+      else if(i===upcomingIdx) status = (scen==='live' ? 'live' : 'upcoming');
+      return Object.assign({}, s, { id:'s'+s.n, status });
     });
   }
 
@@ -772,7 +1354,7 @@ class Component extends DCLogic {
     if(kind==='fresh') this.setState({pending:[],assignedId:null});
     else if(kind==='two') this.setState({pending:['richardhartung','edwardsanders'],assignedId:null});
     else if(kind==='cap') this.setState({pending:['richardhartung','edwardsanders','jayprakashthakur'],assignedId:null});
-    else if(kind==='assigned') this.setState({assignedId:'lenavoss',pending:[]});
+    else if(kind==='assigned') this.setState({assignedId:'lenavoss',pending:[],onboarded:true,signedIn:true});
   }
   reqState(m){
     const s=this.state;
@@ -904,7 +1486,322 @@ class Component extends DCLogic {
     });
     const altMentors=['gokcegizer','umutcanduman'].map(id=>{const m=this.getMentor(id);return Object.assign({},m,{tierLabel:'Good fit',onPick:()=>this.openConn(id)});});
 
-    const navDefs=[['directory','Browse directory'],['recommended','Recommended'],['profile','Mentor profile'],['onboarding','Find mentors']];
+    // ===== workspace (loose: messages + files + light milestones) =====
+    const wsScen = st.ws.scenario;
+    const wsHasMentor = !!st.assignedId;
+    const wsMentor = this.getMentor(st.assignedId || 'lenavoss');
+
+    // engagement chrome
+    const engMeta = {
+      fresh:{ since:'Connected today',                 length:'Just getting started',                 cohortPill:'JUST CONNECTED' },
+      mid:  { since:'Working together since May 12',   length:'6 weeks in · informal cadence',        cohortPill:'IN PROGRESS · ~6 WEEKS' },
+      live: { since:'Working together since May 12',   length:'6 weeks in · midpoint pulse due',      cohortPill:'IN PROGRESS · ~6 WEEKS' },
+      wrap: { since:'Mentorship wrapped Jul 28',       length:'12 weeks together · 38 messages',     cohortPill:'COMPLETE · 12 WEEKS' }
+    };
+    const eng = engMeta[wsScen] || engMeta.mid;
+
+    // calls (past + next + availability)
+    const callsScenMap = {
+      fresh: {
+        past: [],
+        next: null,
+        availability: ['Tue 5:30 PM IST', 'Wed 2:00 PM IST', 'Fri 4:00 PM IST']
+      },
+      mid: {
+        past: [
+          {id:'c1', title:'Kickoff & goals',            date:'Mon May 12', dur:'47 min', icon:'★'},
+          {id:'c2', title:'Pilot review & technical',   date:'Mon May 26', dur:'52 min', icon:'•'},
+          {id:'c3', title:'Go-to-market deep-dive',     date:'Mon Jun 9',  dur:'60 min', icon:'•'}
+        ],
+        next: { title:'Fundraising deep-dive', monthYr:'Jul', dayN:'2', weekday:'Tue', time:'5:30 PM IST · 2:00 PM CET', dur:'60 min', countdown:'In 4 days', live:false },
+        availability: ['Tue 5:30 PM IST', 'Wed 2:00 PM IST', 'Fri 4:00 PM IST']
+      },
+      live: {
+        past: [
+          {id:'c1', title:'Kickoff & goals',            date:'Mon May 12', dur:'47 min', icon:'★'},
+          {id:'c2', title:'Pilot review & technical',   date:'Mon May 26', dur:'52 min', icon:'•'},
+          {id:'c3', title:'Go-to-market deep-dive',     date:'Mon Jun 9',  dur:'60 min', icon:'•'}
+        ],
+        next: { title:'Fundraising deep-dive', monthYr:'Jul', dayN:'2', weekday:'Tue', time:'5:30 PM IST · 2:00 PM CET', dur:'60 min', countdown:'Starting now', live:true },
+        availability: ['Wed 2:00 PM IST', 'Fri 4:00 PM IST', 'Mon 6:00 PM IST']
+      },
+      wrap: {
+        past: [
+          {id:'c1', title:'Kickoff & goals',            date:'Mon May 12', dur:'47 min', icon:'★'},
+          {id:'c2', title:'Pilot review & technical',   date:'Mon May 26', dur:'52 min', icon:'•'},
+          {id:'c3', title:'Go-to-market deep-dive',     date:'Mon Jun 9',  dur:'60 min', icon:'•'},
+          {id:'c4', title:'Fundraising strategy',       date:'Tue Jun 30', dur:'58 min', icon:'•'},
+          {id:'c5', title:'Pitch rehearsal',            date:'Mon Jul 14', dur:'63 min', icon:'•'},
+          {id:'c6', title:'Wrap & next steps',          date:'Mon Jul 28', dur:'54 min', icon:'✦'}
+        ],
+        next: null,
+        availability: []
+      }
+    };
+    const callsScen = callsScenMap[wsScen] || callsScenMap.mid;
+    const wsCallsPast = callsScen.past.map(c=>Object.assign({}, c, {
+      iconStyle: 'width:26px;height:26px;border-radius:7px;background:#EEF0E6;color:#5E6E64;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none;font-family:Space Grotesk;'
+    }));
+    const wsCallsNext = callsScen.next;
+    const wsCallsAvailability = callsScen.availability.map(slot=>({
+      label:slot,
+      onPick:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{scheduleOpen:true,scheduleSlot:'b'})}))
+    }));
+    const wsCallsAvailabilityLabel = callsScen.availability.length ? (wsMentor.firstName+"'s next openings") : (wsScen==='wrap'?'Mentorship complete — alumni booking only':'No openings this week');
+    const wsCallsPastLabel = callsScen.past.length ? (callsScen.past.length+' past call'+(callsScen.past.length===1?'':'s')) : 'No calls yet';
+    const wsCallsShowNext = !!wsCallsNext;
+    const wsCallsShowPast = callsScen.past.length>0;
+    const wsCallsShowAvail = callsScen.availability.length>0;
+    const wsCallsShowEmptyFresh = wsScen==='fresh';
+
+    // messages thread (Slack/Discord-like — grouped bursts, day dividers, reactions, threads)
+    const baseMid = [
+      {id:'m1', from:'lena', date:'May 12', time:'14:32', text:"Hi team — really enjoyed the intro call. The village operator interview you mentioned: send me the recording when you can?"},
+      {id:'m2', from:'you',  date:'May 12', time:'18:01', text:"Uploaded just now. Also attached our BOM and the pilot brief — happy for harsh feedback on the spec choices.", file:{id:'f1', title:'Solaris pilot brief', kind:'doc'}},
+      {id:'m3', from:'lena', date:'May 13', time:'09:14', text:"Read the brief twice — left line-level comments. Top question: are you holding the inverter spec for 24/7 critical loads, or just daytime priorities? Changes everything downstream.", reactions:[{e:'🎯',n:2}], threadId:'t1'},
+      {id:'m3b', from:'lena', date:'May 13', time:'09:18', text:"And the village selection rationale is buried. Bring it forward — strongest part of the brief."},
+      {id:'m4', from:'you',  date:'May 14', time:'11:22', text:"Good catch on both. Daytime + 4hr evening today, but we sketched a 24/7 clinic variant. Revised matrix coming tomorrow."},
+      {id:'m5', from:'lena', date:'May 26', time:'08:30', text:"Pinning a spreadsheet you can fork — this is how Lumera models real-world cycle counts. Your 8-year assumption is going to need a haircut.", file:{id:'f2', title:'Battery cycle assumptions — recalc template', kind:'sheet'}, threadId:'t2'},
+      {id:'m6', from:'you',  date:'Jun 1',  time:'16:04', text:"Painful but useful — economics still hold at 5-year cycles, but only with a financing partner in the loop. Reworking the deck around that.", reactions:[{e:'🔥',n:1},{e:'✓',n:1}]},
+      {id:'m7', from:'lena', date:'Jun 11', time:'14:09', text:"On the channel doc — drop SunChannel (leadership change). Add EnerGrow, I can warm-intro."},
+      {id:'m7b', from:'lena', date:'Jun 11', time:'14:12', text:"And for the financing side — talk to Avishkaar. They've run this exact structure before."},
+      {id:'m8', from:'lena', date:'Jun 22', time:'18:33', text:"Comments on the deck — five sticky ones on slide 3 and the financial slide. Tl;dr: cut, simplify, move the 'why now' up.", file:{id:'f3', title:'Pitch deck v3', kind:'slides'}, threadId:'t3'},
+      {id:'m9', from:'you',  date:'Jun 23', time:'09:01', text:"Working through them. v4 by Sunday. Quick q: bridge vs seed sizing given our 18-month plan — keep for our next call?", reactions:[{e:'👍',n:1}]},
+      {id:'m10', from:'lena', date:'Jun 24', time:'09:02', text:"Yep. I'll share Lumera's seed pitch memo too — rough, but the rationale travels well.", file:{id:'f4', title:'Lumera seed pitch memo (rough)', kind:'doc'}}
+    ];
+
+    const threadsData = {
+      t1:{ replies:[
+        {by:'you',  date:'May 13', time:'09:42', text:"Daytime + 4hr evening for the current pilot. We sketched a 24/7 clinic variant but didn't price it."},
+        {by:'lena', date:'May 13', time:'10:01', text:"Price it. The clinic case is where you'll get the strongest LOIs."},
+        {by:'you',  date:'May 14', time:'08:30', text:"On it. New BOM coming with both variants split out."}
+      ]},
+      t2:{ replies:[
+        {by:'you',  date:'May 27', time:'17:12', text:"This is brutal. Recomputed — IRR drops from 22% to 14%. Pricing or financing has to change."},
+        {by:'lena', date:'May 28', time:'08:04', text:"Or both. Try the financing partner version first — that's where Lumera unlocks too."}
+      ]},
+      t3:{ replies:[
+        {by:'you',  date:'Jun 22', time:'19:14', text:"Slide 3 — agreed. Breaking it into two and leading with the operator quote."},
+        {by:'lena', date:'Jun 22', time:'19:30', text:"On slide 14, can we cut the IRR sensitivity table? It'll come up in DD anyway.", reactions:[{e:'👍',n:1}]},
+        {by:'you',  date:'Jun 22', time:'19:33', text:"Cutting it. v4 by Sunday."},
+        {by:'lena', date:'Jun 22', time:'19:35', text:"Perfect. One more — opening slide is too dense. One sentence + the operator photo."}
+      ]}
+    };
+
+    const threadMap = {
+      fresh:[
+        {id:'mf1', from:'lena', date:'Today', time:'14:32', text:"Hi team — congrats on the match. Drop a one-pager on the pilot when you can; I want to come into our kickoff with the right picture."},
+        {id:'mf2', from:'you',  date:'Today', time:'18:01', text:"On it tonight. Anything specific beyond what's in our application?"},
+        {id:'mf3', from:'lena', date:'Today', time:'18:09', text:"What's not working. Founders over-index on the wins — the pain points are where I can help most."}
+      ],
+      mid:  baseMid,
+      live: baseMid.concat([
+        {id:'mlive', from:'lena', date:'Today', time:'Just now', text:"In the room when you are. Link's in our calendar invite."}
+      ]),
+      wrap: baseMid.concat([
+        {id:'mw1', from:'lena', date:'Jul 28', time:'17:22', text:"That's a wrap. You shipped a lot — keep me on your investor update list and send a note when the first 100 households turn on.", reactions:[{e:'❤',n:4}]},
+        {id:'mw2', from:'you',  date:'Jul 28', time:'17:41', text:"Thank you Lena. For the candor especially. Will do."}
+      ])
+    };
+    const threadRaw = threadMap[wsScen] || baseMid;
+
+    // grouping: showAvatar on first message of a same-author burst (or after a day change)
+    let prevAuthor = null, prevDate = null;
+    const wsMessages = threadRaw.map((m)=>{
+      const isLena = m.from==='lena';
+      const dayChanged = m.date !== prevDate;
+      const showAvatar = (m.from !== prevAuthor) || dayChanged;
+      const showDayDivider = dayChanged;
+      prevAuthor = m.from; prevDate = m.date;
+      const thr = m.threadId ? threadsData[m.threadId] : null;
+      const tcount = thr ? thr.replies.length : 0;
+      const last = thr ? thr.replies[thr.replies.length-1] : null;
+      return Object.assign({}, m, {
+        name: isLena ? wsMentor.name : 'Aanya · Solaris',
+        avatarOuter: isLena
+          ? 'position:relative;width:36px;height:36px;border-radius:9px;background:#1C6B4A;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;color:#CDEB6B;font-weight:700;font-family:Space Grotesk;font-size:12px;'
+          : 'width:36px;height:36px;border-radius:9px;background:#7C5CBF;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:Space Grotesk;font-size:11px;',
+        initials: isLena ? wsMentor.initials : 'AS',
+        showPhoto: isLena, photoBg: isLena ? wsMentor.photoBg : '',
+        when: m.time, longWhen: m.date+' at '+m.time,
+        showAvatar,
+        continued: !showAvatar,
+        showDayDivider,
+        dayLabel: m.date,
+        hasFile: !!m.file,
+        fileTitle: m.file ? m.file.title : '',
+        onOpenFile: m.file ? (()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{fileOpen:true, fileId:m.file.id, fileCommentDraft:''})}))) : (()=>{}),
+        hasReactions: !!(m.reactions && m.reactions.length),
+        reactions: m.reactions || [],
+        hasThread: !!m.threadId,
+        threadLabel: tcount ? (tcount+' '+(tcount===1?'reply':'replies')) : '',
+        threadLastInfo: last ? ('Last reply ' + (last.by==='lena'?wsMentor.firstName:'Aanya') + ' · ' + last.date) : '',
+        onOpenThread: m.threadId ? (()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{threadOpen:true, threadId:m.threadId, threadDraft:''})}))) : (()=>{})
+      });
+    });
+
+    // thread slide-over data
+    const tid = st.ws.threadId || 't3';
+    const parentMsg = baseMid.find(x=>x.threadId===tid) || baseMid[7];
+    const selT = threadsData[tid] || threadsData.t3;
+    const wsSelThread = {
+      parentName: parentMsg.from==='lena' ? wsMentor.name : 'Aanya · Solaris',
+      parentInitials: parentMsg.from==='lena' ? wsMentor.initials : 'AS',
+      parentAvatar: parentMsg.from==='lena'
+        ? 'position:relative;width:32px;height:32px;border-radius:8px;background:#1C6B4A;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;color:#CDEB6B;font-weight:700;font-family:Space Grotesk;font-size:11px;'
+        : 'width:32px;height:32px;border-radius:8px;background:#7C5CBF;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:Space Grotesk;font-size:11px;',
+      parentShowPhoto: parentMsg.from==='lena',
+      parentPhotoBg: parentMsg.from==='lena' ? wsMentor.photoBg : '',
+      parentWhen: parentMsg.date+' at '+parentMsg.time,
+      parentText: parentMsg.text,
+      parentHasFile: !!parentMsg.file,
+      parentFileTitle: parentMsg.file ? parentMsg.file.title : '',
+      replyCount: selT.replies.length,
+      replyCountLabel: selT.replies.length+' '+(selT.replies.length===1?'reply':'replies'),
+      replies: selT.replies.map(r=>{
+        const isLena = r.by==='lena';
+        return Object.assign({}, r, {
+          name: isLena ? wsMentor.name : 'Aanya · Solaris',
+          avatarStyle: isLena
+            ? 'position:relative;width:32px;height:32px;border-radius:8px;background:#1C6B4A;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;color:#CDEB6B;font-weight:700;font-family:Space Grotesk;font-size:11px;'
+            : 'width:32px;height:32px;border-radius:8px;background:#7C5CBF;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:Space Grotesk;font-size:11px;',
+          initials: isLena ? wsMentor.initials : 'AS',
+          showPhoto: isLena, photoBg: isLena ? wsMentor.photoBg : '',
+          when: r.date+' · '+r.time,
+          hasReactions: !!(r.reactions && r.reactions.length),
+          reactions: r.reactions || []
+        });
+      })
+    };
+
+    // channel meta
+    const channelMembers = [
+      {initials:wsMentor.initials, isLena:true, photoBg:wsMentor.photoBg, color:'#1C6B4A'},
+      {initials:'AS', isLena:false, photoBg:'', color:'#7C5CBF'},
+      {initials:'RP', isLena:false, photoBg:'', color:'#1E6473'},
+      {initials:'KM', isLena:false, photoBg:'', color:'#9A5B12'}
+    ].map(m=>Object.assign({}, m, {
+      style: m.isLena
+        ? 'position:relative;width:24px;height:24px;border-radius:6px;background:'+m.color+';overflow:hidden;display:flex;align-items:center;justify-content:center;color:#CDEB6B;font-weight:700;font-family:Space Grotesk;font-size:9px;border:2px solid #FFFFFF;margin-left:-6px;'
+        : 'width:24px;height:24px;border-radius:6px;background:'+m.color+';display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:Space Grotesk;font-size:9px;border:2px solid #FFFFFF;margin-left:-6px;'
+    }));
+
+    // files (with comment threads)
+    const filesData = [
+      {id:'f3', title:'Pitch deck v3', kind:'slides', sharedBy:'You',  date:'Jun 21', comments:[
+        {by:'lena', ts:'Jun 22 · 18:33', text:"Slide 3 is doing too much — cut it or split into two.", anchor:'Slide 3'},
+        {by:'lena', ts:'Jun 22 · 18:35', text:"'Why now' is buried at the bottom. Move it up.",       anchor:'Slide 5'},
+        {by:'you',  ts:'Jun 23 · 09:01', text:"Agreed on both. v4 incoming."},
+        {by:'lena', ts:'Jun 22 · 18:40', text:"Love the operator quote — keep that exact framing.",   anchor:'Slide 8'},
+        {by:'lena', ts:'Jun 22 · 18:41', text:"Financial slide: drop the IRR sensitivity here. Investors will ask in DD.", anchor:'Slide 14'}
+      ]},
+      {id:'f4', title:'Lumera seed pitch memo (rough)', kind:'doc', sharedBy:'Lena', date:'Jun 24', comments:[
+        {by:'you',  ts:'Jun 25 · 07:42', text:"Gold — especially the team-slide structure. Borrowing the format."}
+      ]},
+      {id:'f5', title:'Channel partner shortlist', kind:'doc', sharedBy:'You', date:'Jun 10', comments:[
+        {by:'lena', ts:'Jun 11 · 14:09', text:"Drop SunChannel (leadership change). Add EnerGrow — I can warm-intro."},
+        {by:'you',  ts:'Jun 12 · 09:30', text:"Done. Reaching out to EnerGrow this week."},
+        {by:'lena', ts:'Jun 11 · 14:12', text:"And for the financing side: Avishkaar. They've run this exact structure before."}
+      ]},
+      {id:'f2', title:'Battery cycle assumptions — recalc template', kind:'sheet', sharedBy:'Lena', date:'May 26', comments:[
+        {by:'you',  ts:'Jun 1 · 16:04',  text:"Eye-opening. Reran our case — holds at 5-year cycles but only with a financing partner."},
+        {by:'lena', ts:'Jun 2 · 08:11',  text:"Good — that's the version that'll hold up in DD."}
+      ]},
+      {id:'f1', title:'Solaris pilot brief', kind:'doc', sharedBy:'You', date:'May 12', comments:[
+        {by:'lena', ts:'May 13 · 09:14', text:"Reliability section needs more context — are these your numbers or operator numbers?"},
+        {by:'you',  ts:'May 14 · 11:22', text:"Operator numbers, monthly. Adding the data source footnote now."},
+        {by:'lena', ts:'May 13 · 09:18', text:"BOM is missing the inverter redundancy line item — intentional?"},
+        {by:'lena', ts:'May 13 · 09:20', text:"Village selection rationale is buried. Bring it forward — strongest part of the brief."}
+      ]}
+    ];
+    const fileIconMap = {
+      doc:   {ch:'≡', bg:'#EEF0E6', fg:'#5E6E64', label:'DOC'},
+      sheet: {ch:'⊞', bg:'#E4F0E8', fg:'#1C6B4A', label:'SHEET'},
+      pdf:   {ch:'⌽', bg:'#F4E9D4', fg:'#9A5B12', label:'PDF'},
+      slides:{ch:'▦', bg:'#EDE7F0', fg:'#6B5B8A', label:'DECK'}
+    };
+    const filesByScen = { fresh:['f1'], mid:filesData.map(f=>f.id), live:filesData.map(f=>f.id), wrap:filesData.map(f=>f.id) };
+    const wsFiles = (filesByScen[wsScen]||filesByScen.mid).map(id=>{
+      const f = filesData.find(x=>x.id===id);
+      const ic = fileIconMap[f.kind] || fileIconMap.doc;
+      const last = f.comments[f.comments.length-1];
+      const lastWho = last ? (last.by==='lena' ? wsMentor.firstName : 'you') : '';
+      return Object.assign({}, f, {
+        iconChar: ic.ch,
+        kindLabel: ic.label,
+        iconStyle:'width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;background:'+ic.bg+';color:'+ic.fg+';flex:none;',
+        commentCount: f.comments.length,
+        commentLabel: f.comments.length===1 ? '1 comment' : (f.comments.length+' comments'),
+        lastSnippet: last ? (last.text.length>78 ? last.text.slice(0,78)+'…' : last.text) : 'No comments yet.',
+        lastBy: lastWho ? ('Last: '+lastWho+' · '+last.ts.split(' · ')[0]) : '',
+        onOpen:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{fileOpen:true, fileId:f.id, fileCommentDraft:''})}))
+      });
+    });
+
+    // selected file (for slide-over)
+    const selF = filesData.find(x=>x.id===(st.ws.fileId||'f3')) || filesData[0];
+    const selIc = fileIconMap[selF.kind] || fileIconMap.doc;
+    const wsSelFile = Object.assign({}, selF, {
+      iconChar: selIc.ch,
+      kindLabel: selIc.label,
+      iconStyle: 'width:54px;height:54px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;background:'+selIc.bg+';color:'+selIc.fg+';flex:none;',
+      previewBg: selIc.bg, previewFg: selIc.fg,
+      headerSub: 'Shared by '+selF.sharedBy+' · '+selF.date+' · '+selF.comments.length+' comments',
+      comments: selF.comments.map(c=>{
+        const isLena = c.by==='lena';
+        return Object.assign({}, c, {
+          name: isLena ? wsMentor.name : 'Aanya · Solaris',
+          avatarStyle: isLena
+            ? 'position:relative;width:32px;height:32px;border-radius:9px;background:#1C6B4A;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;color:#CDEB6B;font-weight:700;font-family:Space Grotesk;font-size:11px;'
+            : 'width:32px;height:32px;border-radius:9px;background:#7C5CBF;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:Space Grotesk;font-size:11px;',
+          initials: isLena ? wsMentor.initials : 'AS',
+          showPhoto: isLena, photoBg: isLena ? wsMentor.photoBg : '',
+          showAnchor: !!c.anchor
+        });
+      })
+    });
+
+    // review modal (anytime feedback OR end-of-program)
+    const rmMode = st.ws.reviewMode;
+    const isFinal = rmMode==='final';
+    const reviewIntro = isFinal
+      ? "A few questions for the GSC team about your engagement with Lena. Helps the program match the next cohort better."
+      : "Anonymous to Lena. Send the GSC team whatever you'd like them to know — a quick pulse, a flag, or just \"things are good\".";
+    const reviewTitle = isFinal ? "End-of-program review" : "Share feedback with GSC";
+    const reviewSubmitLabel = isFinal ? "Send review to GSC" : "Send to GSC";
+    const reviewStars = [1,2,3,4,5].map(n=>({
+      n,
+      style:'background:none;border:none;cursor:pointer;font-size:30px;line-height:1;color:'+(n<=st.ws.reviewRating?'#9A5B12':'#D7D2BC')+';padding:4px;',
+      onPick:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{reviewRating:n})}))
+    }));
+    const recYesStyle = 'flex:1;border:1.5px solid '+(st.ws.reviewRecommend===true?'#1C6B4A':'#E1DFD0')+';background:'+(st.ws.reviewRecommend===true?'#E9F1EB':'#FFFFFF')+';color:'+(st.ws.reviewRecommend===true?'#1C6B4A':'#5E6E64')+';border-radius:11px;padding:11px;font-size:13.5px;font-weight:700;cursor:pointer;';
+    const recNoStyle  = 'flex:1;border:1.5px solid '+(st.ws.reviewRecommend===false?'#9A5B12':'#E1DFD0')+';background:'+(st.ws.reviewRecommend===false?'#F4E9D4':'#FFFFFF')+';color:'+(st.ws.reviewRecommend===false?'#9A5B12':'#5E6E64')+';border-radius:11px;padding:11px;font-size:13.5px;font-weight:700;cursor:pointer;';
+
+    // schedule modal slot options (kept for "Propose times")
+    const slotDefs = [
+      {id:'a', day:'Tue', date:'Jul 1', dur:'60 min', timeLocal:'4:00 PM IST', timeMentor:'12:30 PM CET', preferred:false},
+      {id:'b', day:'Wed', date:'Jul 2', dur:'60 min', timeLocal:'5:30 PM IST', timeMentor:'2:00 PM CET', preferred:true},
+      {id:'c', day:'Fri', date:'Jul 4', dur:'45 min', timeLocal:'6:00 PM IST', timeMentor:'2:30 PM CET', preferred:false}
+    ];
+    const wsScheduleSlots = slotDefs.map(s=>{
+      const on = st.ws.scheduleSlot===s.id;
+      return Object.assign({}, s, {
+        onPick:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{scheduleSlot:s.id})})),
+        rowStyle:'display:flex;align-items:center;gap:14px;border:1.5px solid '+(on?'#1C6B4A':'#E1DFD0')+';background:'+(on?'#E9F1EB':'#FBFAF4')+';border-radius:13px;padding:14px 16px;cursor:pointer;',
+        radioStyle:'width:18px;height:18px;border-radius:99px;border:'+(on?'5px solid #1C6B4A':'1.5px solid #C9C6B6')+';background:#fff;flex:none;'
+      });
+    });
+
+    // scenario switcher
+    const wsShowWrapCta = (wsScen==='wrap') && !st.ws.reviewSent;
+    const wsScenDefs = [['fresh','Just connected'],['mid','Mid engagement'],['live','Session is live'],['wrap','Complete']];
+    const wsScenBtns = wsScenDefs.map(d=>({
+      label:d[1],
+      onPick:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{scenario:d[0],fileOpen:false,scheduleOpen:false,reviewOpen:false})})),
+      style:'background:'+(wsScen===d[0]?'#7C5CBF':'#fff')+';border:1px solid #C9BEE6;color:'+(wsScen===d[0]?'#fff':'#7C5CBF')+';border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;'
+    }));
+
+    const navDefs=[['directory','Browse directory'],['recommended','Recommended'],['workspace','Workspace'],['profile','Mentor profile'],['onboarding','Find mentors']];
     const navViews=navDefs.map(d=>({label:d[1],style:this.pillStyle(st.screen===d[0],true),go:()=>this.setState({screen:d[0]})}));
     const sortDefs=[['az','A\u2013Z'],['rec','Recommended'],['avail','Most available']];
     const sortOptions=sortDefs.map(d=>({label:d[1],style:this.pillStyle(st.sort===d[0],false),go:()=>this.setState({sort:d[0]})}));
@@ -964,7 +1861,67 @@ class Component extends DCLogic {
       onRemoveAssignedModal:()=>{ this.removeAssigned(); this.closeConn(); },
       connSteps, connMsg: st.conn.msg, connSetMsg:(e)=>this.setState(s=>({conn:Object.assign({},s.conn,{msg:e.target.value})})),
       connSend:()=>this.connSend(), connAccept:()=>this.connAccept(), connDecline:()=>this.connDecline(), connClose:()=>this.closeConn(),
-      connAlternatives: altMentors
+      connAlternatives: altMentors,
+      connGoWorkspace:()=>this.setState(prev=>({screen:'workspace', assignedId: prev.conn.mentorId || prev.assignedId, ws:Object.assign({},prev.ws,{scenario:'fresh'}), conn:Object.assign({},prev.conn,{open:false})})),
+
+      // ===== workspace (loose, message-first) =====
+      isWorkspace: st.screen==='workspace',
+      wsHasMentor, wsMentor,
+      wsCohortPill: eng.cohortPill, wsSinceLine: eng.since, wsLengthLine: eng.length,
+      wsScenBtns,
+      wsCallsShowNext, wsCallsShowPast, wsCallsShowAvail, wsCallsShowEmptyFresh,
+      wsCallsNext, wsCallsPast, wsCallsAvailability, wsCallsAvailabilityLabel, wsCallsPastLabel,
+      wsOpenFeedback:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{reviewOpen:true,reviewMode:'feedback',reviewRating:0,reviewRecommend:null,reviewWorked:'',reviewImprove:''})})),
+      wsMessages, wsMessageCount: wsMessages.length, wsFiles, wsFileCount: wsFiles.length,
+      wsMsgDraft: st.ws.msgDraft,
+      wsSetDraft:(e)=>this.setState(prev=>({ws:Object.assign({},prev.ws,{msgDraft:e.target.value})})),
+      wsSendMsg:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{msgDraft:''})})),
+      wsViewMentor:()=>this.setState({screen:'profile', profileId: wsMentor.id}),
+      wsShareFile:()=>{},
+      wsOpenSchedule:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{scheduleOpen:true})})),
+      wsCloseSchedule:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{scheduleOpen:false})})),
+      wsConfirmSchedule:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{scheduleOpen:false,kickoffScheduled:true})})),
+      wsScheduleOpen: st.ws.scheduleOpen, wsScheduleSlots,
+
+      // channel meta
+      channelMembers, wsChannelHandle:'solaris-x-lena', wsChannelTopic:'Solar microgrids · rural India · seed-ready', wsPinnedCount:2,
+
+      // thread slide-over
+      wsThreadOpen: st.ws.threadOpen, wsSelThread,
+      wsCloseThread:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{threadOpen:false})})),
+      wsThreadDraft: st.ws.threadDraft,
+      wsSetThreadDraft:(e)=>this.setState(prev=>({ws:Object.assign({},prev.ws,{threadDraft:e.target.value})})),
+      wsSendThreadReply:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{threadDraft:''})})),
+
+      // file comments slide-over
+      wsFileOpen: st.ws.fileOpen, wsSelFile,
+      wsCloseFile:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{fileOpen:false})})),
+      wsFileCommentDraft: st.ws.fileCommentDraft,
+      wsSetFileComment:(e)=>this.setState(prev=>({ws:Object.assign({},prev.ws,{fileCommentDraft:e.target.value})})),
+      wsAddFileComment:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{fileCommentDraft:''})})),
+
+      // review modal (midpoint + final)
+      wsReviewOpen: st.ws.reviewOpen, wsReviewMode: st.ws.reviewMode,
+      wsReviewTitle: reviewTitle, wsReviewIntro: reviewIntro, wsReviewSubmitLabel: reviewSubmitLabel,
+      wsReviewStars: reviewStars,
+      wsReviewWorked: st.ws.reviewWorked, wsReviewImprove: st.ws.reviewImprove,
+      wsSetWorked:(e)=>this.setState(prev=>({ws:Object.assign({},prev.ws,{reviewWorked:e.target.value})})),
+      wsSetImprove:(e)=>this.setState(prev=>({ws:Object.assign({},prev.ws,{reviewImprove:e.target.value})})),
+      wsRecYes:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{reviewRecommend:true})})),
+      wsRecNo:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{reviewRecommend:false})})),
+      wsRecYesStyle: recYesStyle, wsRecNoStyle: recNoStyle,
+      wsCloseReview:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{reviewOpen:false})})),
+      wsSubmitReview:()=>this.setState(prev=>{
+        const final = prev.ws.reviewMode==='final';
+        return { ws: Object.assign({}, prev.ws, final ? {reviewOpen:false, reviewSent:true} : {reviewOpen:false}) };
+      }),
+      wsShowWrapCta, wsReviewSent: st.ws.reviewSent,
+      wsOpenReviewFinal:()=>this.setState(prev=>({ws:Object.assign({},prev.ws,{reviewOpen:true,reviewMode:'final',reviewRating:0,reviewRecommend:null,reviewWorked:'',reviewImprove:''})})),
+
+      // empty state
+      wsEmpty: st.screen==='workspace' && !wsHasMentor,
+      wsGoBrowse:()=>this.setState({screen:'directory'}),
+      wsTryDemo:()=>this.setScenario('assigned')
     };
   }
 }
